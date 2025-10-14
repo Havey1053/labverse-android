@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">Labverse</string>
+    <string name="app_name">LabVerse</string>
+    <string name="title_activity_login">Log in to LabVerse</string>
+    <string name="prompt_email">Email</string>
+    <string name="prompt_password">Password</string>
+    <string name="action_sign_in">Sign in or register</string>
+    <string name="action_sign_in_short">Log in</string>
+    <string name="welcome">"Welcome !"</string>
+    <string name="or">OR</string>
+    <string name="invalid_username">Not a valid username</string>
+    <string name="invalid_password">Password must be >5 characters</string>
+    <string name="login_failed">"Login failed"</string>
+    <string name="p_activity_login">Start explore and managing your research paper with LabVerse. </string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="sign_up_text">Don\'t have an account? <font color="#1976D2">Join us</font></string>
+    <string name="forgot_password_text"><font color="#1976D2">Forgot your password?</font></string>
 </resources>

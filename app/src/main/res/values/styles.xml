@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.LabVerse.Large" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TextAppearance.LabVerse.XL" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="TextAppearance.LabVerse.2XL" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">28sp</item>
+    </style>
+    <style name="TextAppearance.LabVerse.3XL" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">30sp</item>
+    </style>
+    <style name="TextAppearance.LabVerse.4XL" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">34sp</item>
+    </style>
+    <style name="Widget.LabVerse.TextInputLayout.OutlinedBox" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">8dp</item>
+        <item name="boxCornerRadiusTopEnd">8dp</item>
+        <item name="boxCornerRadiusBottomStart">8dp</item>
+        <item name="boxCornerRadiusBottomEnd">8dp</item>
+        <item name="boxStrokeWidth">1dp</item>
+    </style>
+</resources>
