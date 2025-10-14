@@ -2,4 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="colorPrimary">#1173D4</color>
+    <color name="colorBackground">#F6F7F8</color>
+    <color name="semanticInfo">#2F80ED</color>
+    <color name="semanticSuccess">#27AE60</color>
+    <color name="semanticWarning">#E2B93B</color>
+    <color name="semanticError">#EB5757</color>
+    <color name="black_1">#1E1E1E</color>
+    <color name="black_2">#1D1D1D</color>
+    <color name="black_3">#282828</color>
+    <color name="grey_1">#333333</color>
+    <color name="grey_2">#6B7280</color>
+    <color name="grey_3">#828282</color>
+    <color name="grey_4">#BDBDBD</color>
+    <color name="grey_5">#E0E0E0</color>
 </resources>
