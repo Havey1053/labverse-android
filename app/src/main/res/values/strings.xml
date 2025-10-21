@@ -14,4 +14,10 @@
     <string name="continue_with_google">Continue with Google</string>
     <string name="sign_up_text">Don\'t have an account? <font color="#1976D2">Join us</font></string>
     <string name="forgot_password_text"><font color="#1976D2">Forgot your password?</font></string>
+    <string name="title_activity_sign_up">Registration</string>
+    <string name="full_name">Full Name</string>
+    <string name="prompt_institution">Institution / Affiliation</string>
+    <string name="prompt_role">Role</string>
+    <string name="prompt_confirm_password">Confirm Password</string>
+    <string name="prompt_full_name_hint">John Doe</string>
 </resources>

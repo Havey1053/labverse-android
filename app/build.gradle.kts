@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms)
+    alias(libs.plugins.dagger.hilt)
 }
 
 android {
@@ -31,13 +32,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
-        viewBinding = true
         dataBinding = true
     }
 }
 
 dependencies {
     implementation(project(":application"))
+    implementation(libs.dagger.hilt)
+    annotationProcessor(libs.dagger.hilt.compiler)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.credentials)
