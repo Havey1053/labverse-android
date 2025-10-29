@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
+
+            <ImageView
+                android:id="@+id/back_button"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/text_primary"
+                android:contentDescription="Back" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/edit_profile"
+                android:textSize="20sp"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <View
+                android:layout_width="24dp"
+                android:layout_height="24dp" />
+        </LinearLayout>
+
+        <!-- Profile Picture Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="32dp">
+
+            <RelativeLayout
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:id="@+id/profile_avatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/avatar_placeholder"
+                    android:background="@drawable/profile_avatar_background"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Profile Avatar" />
+
+                <ImageView
+                    android:id="@+id/edit_avatar_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginEnd="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:src="@drawable/ic_edit"
+                    android:background="@drawable/edit_button_background"
+                    android:padding="6dp"
+                    android:contentDescription="Edit Avatar" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- Full Name -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/full_name"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/edit_full_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/full_name_hint"
+            android:text="Dr. Anya Sharma"
+            android:textSize="16sp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/edit_text_background"
+            android:padding="16dp"
+            android:imeOptions="actionNext"
+            android:inputType="text"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Email Address -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/email_address"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/edit_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/email_address_hint"
+            android:text="anya.sharma@research.edu"
+            android:textSize="16sp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/edit_text_background"
+            android:padding="16dp"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Institution / Affiliation -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/institution_affiliation"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/edit_institution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/institution_affiliation_hint"
+            android:text="Institute of Advanced Technology"
+            android:textSize="16sp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/edit_text_background"
+            android:padding="16dp"
+            android:imeOptions="actionNext"
+            android:inputType="text"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Research Interests -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/research_interests"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:id="@+id/interests_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp"
+            android:minHeight="56dp">
+
+            <!-- Interest chips will be added here programmatically -->
+            <TextView
+                android:id="@+id/interest_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/interest_chip_background"
+                android:text="Artificial Intelligence"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:paddingStart="12dp"
+                android:paddingEnd="32dp"
+                android:paddingVertical="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:drawableEnd="@drawable/ic_close"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/white"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/interest_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/interest_chip_background"
+                android:text="Machine Learning"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:paddingStart="12dp"
+                android:paddingEnd="32dp"
+                android:paddingVertical="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:drawableEnd="@drawable/ic_close"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/white"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/interest_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/interest_chip_background"
+                android:text="Data Science"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:paddingStart="12dp"
+                android:paddingEnd="32dp"
+                android:paddingVertical="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:drawableEnd="@drawable/ic_close"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/white"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_add"
+                app:tint="@color/text_secondary"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Add" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add"
+                android:textSize="16sp"
+                android:textColor="@color/text_secondary"
+                android:id="@+id/add_interest_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground"
+                android:padding="8dp"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp" />
+        </LinearLayout>
+
+        <!-- Bio / About -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/bio_about_optional"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/edit_bio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="120dp"
+            android:hint="@string/bio_hint"
+            android:text=""
+            android:textSize="16sp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/edit_text_background"
+            android:padding="16dp"
+            android:imeOptions="actionDone"
+            android:inputType="textMultiLine"
+            android:gravity="top|start"
+            android:scrollbars="vertical"
+            android:layout_marginBottom="32dp" />
+
+        <!-- Action Buttons -->
+        <Button
+            android:id="@+id/cancel_button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/cancel"
+            android:textSize="16sp"
+            android:textColor="@color/text_primary"
+            android:background="@drawable/button_cancel_background_new"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/save_changes_button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/save_changes"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:background="@drawable/button_primary" />
+    </LinearLayout>
+</ScrollView>
+

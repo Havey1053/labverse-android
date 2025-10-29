@@ -22,6 +22,9 @@
             android:label="@string/title_activity_login" />
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,6 +32,33 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.profile.EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.collaboration.CollectionDetailActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".ui.collaboration.CollaborationActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".ui.collaboration.CreateCollectionActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".ui.collaboration.StatusOverviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.collaboration.StatusManagementActivity"
+            android:exported="true" />
+        <activity
+            android:name=".ui.collaboration.TeamProgressViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.collaboration.ProgressDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.ProfileDashboardActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
