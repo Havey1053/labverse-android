@@ -43,8 +43,8 @@
 
                 <!-- Search Icon -->
                 <ImageView
-                    android:layout_width="@dimen/icon_size"
-                    android:layout_height="@dimen/icon_size"
+                    android:layout_width="@dimen/icon_size_header"
+                    android:layout_height="@dimen/icon_size_header"
                     android:src="@drawable/ic_search"
                     android:layout_marginEnd="@dimen/spacing_medium"
                     android:background="?attr/selectableItemBackgroundBorderless"
@@ -52,8 +52,8 @@
 
                 <!-- Notifications Icon -->
                 <ImageView
-                    android:layout_width="@dimen/icon_size"
-                    android:layout_height="@dimen/icon_size"
+                    android:layout_width="@dimen/icon_size_header"
+                    android:layout_height="@dimen/icon_size_header"
                     android:src="@drawable/ic_notifications"
                     android:layout_marginEnd="@dimen/spacing_medium"
                     android:background="?attr/selectableItemBackgroundBorderless"
@@ -137,161 +137,41 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:fillViewport="true"
-            android:background="@color/white">
+            android:fillViewport="false"
+            android:background="@color/white"
+            android:scrollbars="vertical">
 
             <LinearLayout
+                android:id="@+id/container_collections"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingTop="@dimen/spacing_medium">
-
-                <!-- Project Cards -->
-                <include
-                    android:id="@+id/project_card_1"
-                    layout="@layout/item_collaboration_dashboard" />
-
-                <include
-                    android:id="@+id/project_card_2"
-                    layout="@layout/item_collaboration_dashboard" />
-
-                <include
-                    android:id="@+id/project_card_3"
-                    layout="@layout/item_collaboration_dashboard" />
-
-            </LinearLayout>
+                android:paddingTop="@dimen/spacing_medium"
+                android:paddingBottom="80dp" />
 
         </androidx.core.widget.NestedScrollView>
 
     </LinearLayout>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Navigation - Only FAB -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/bottom_nav_height"
         android:orientation="horizontal"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:background="@color/white"
         android:elevation="8dp"
-        android:layout_gravity="bottom"
-        android:paddingStart="@dimen/spacing_medium"
-        android:paddingEnd="@dimen/spacing_medium">
-
-        <!-- Home -->
-        <LinearLayout
-            android:id="@+id/nav_home"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="?attr/selectableItemBackground">
-
-            <ImageView
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
-                android:src="@drawable/ic_home" />
-
-            <TextView
-                android:id="@+id/text1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/home"
-                android:textColor="@color/tab_selected"
-                android:textSize="@dimen/text_caption"
-                android:layout_marginTop="@dimen/spacing_small" />
-
-        </LinearLayout>
-
-        <!-- Library -->
-        <LinearLayout
-            android:id="@+id/nav_library"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="?attr/selectableItemBackground">
-
-            <ImageView
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
-                android:src="@drawable/ic_library" />
-
-            <TextView
-                android:id="@+id/text1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/library"
-                android:textColor="@color/tab_unselected"
-                android:textSize="@dimen/text_caption"
-                android:layout_marginTop="@dimen/spacing_small" />
-
-        </LinearLayout>
+        android:layout_gravity="bottom">
 
         <!-- Floating Action Button -->
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab_add"
             android:layout_width="@dimen/floating_button_size"
             android:layout_height="@dimen/floating_button_size"
-            android:layout_gravity="center_vertical"
+            android:layout_gravity="center"
             android:src="@drawable/ic_add"
             android:backgroundTint="@color/floating_button"
-            android:layout_marginTop="@dimen/floating_button_margin"
-            android:layout_marginBottom="@dimen/floating_button_margin"
             app:fabSize="normal" />
-
-        <!-- Projects -->
-        <LinearLayout
-            android:id="@+id/nav_projects"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="?attr/selectableItemBackground">
-
-            <ImageView
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
-                android:src="@drawable/ic_projects" />
-
-            <TextView
-                android:id="@+id/text1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/projects"
-                android:textColor="@color/tab_unselected"
-                android:textSize="@dimen/text_caption"
-                android:layout_marginTop="@dimen/spacing_small" />
-
-        </LinearLayout>
-
-        <!-- Profile -->
-        <LinearLayout
-            android:id="@+id/nav_profile"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="?attr/selectableItemBackground">
-
-            <ImageView
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
-                android:src="@drawable/ic_profile" />
-
-            <TextView
-                android:id="@+id/text1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/profile"
-                android:textColor="@color/tab_unselected"
-                android:textSize="@dimen/text_caption"
-                android:layout_marginTop="@dimen/spacing_small" />
-
-        </LinearLayout>
 
     </LinearLayout>
 

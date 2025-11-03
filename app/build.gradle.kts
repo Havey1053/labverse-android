@@ -10,8 +10,8 @@ android {
 
     defaultConfig {
         applicationId = "com.example.labverse"
-        minSdk = 36
-        targetSdk = 36
+        minSdk = 26
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -38,10 +38,12 @@ android {
 
 dependencies {
     implementation(project(":application"))
+    implementation(project(":domain"))
     implementation(libs.dagger.hilt)
     annotationProcessor(libs.dagger.hilt.compiler)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     implementation(libs.credentials)
     implementation(libs.credentials.play.services)
     implementation(libs.googleid)

@@ -1,6 +1,7 @@
 package com.example.labverse.di;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import dagger.Module;
 import dagger.Provides;
@@ -15,5 +16,11 @@ public class FirebaseModule {
     @Singleton
     public FirebaseAuth provideFirebaseAuth() {
         return FirebaseAuth.getInstance();
+    }
+
+    @Provides
+    @Singleton
+    public FirebaseFirestore provideFirestore() {
+        return FirebaseFirestore.getInstance();
     }
 }

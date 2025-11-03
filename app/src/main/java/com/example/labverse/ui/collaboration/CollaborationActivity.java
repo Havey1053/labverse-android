@@ -1,5 +1,6 @@
 package com.example.labverse.ui.collaboration;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -12,6 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.labverse.R;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -25,12 +29,17 @@ public class CollaborationActivity extends AppCompatActivity {
     private TextView tabInvited;
     private View tabIndicator;
 
-    // Bottom navigation views
-    private LinearLayout navHome;
-    private LinearLayout navLibrary;
-    private LinearLayout navProjects;
-    private LinearLayout navProfile;
+    // Floating Action Button
     private FloatingActionButton fabAdd;
+
+    // Data container
+    private LinearLayout containerCollections;
+
+    // Firebase
+    private FirebaseAuth auth;
+    private FirebaseFirestore firestore;
+    private boolean isFirstLoad = true;
+    private boolean isLoading = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,8 +55,34 @@ public class CollaborationActivity extends AppCompatActivity {
 
         initViews();
         setupTabListeners();
-        setupBottomNavigationListeners();
         setupFabListener();
+
+        auth = FirebaseAuth.getInstance();
+        firestore = FirebaseFirestore.getInstance();
+
+        // Default: load My Collection
+        loadCollectionsForTab(0);
+        isFirstLoad = false;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Set flag to false after first load completes
+        isFirstLoad = false;
+        // Note: Removed automatic reload on resume to prevent double loading
+        // Collections will reload when user switches tabs or when activity is explicitly refreshed
+    }
+
+    private int getCurrentTabPosition() {
+        // Determine current tab based on text color
+        int myCollectionColor = tabMyCollection.getCurrentTextColor();
+        int sharedColor = tabShared.getCurrentTextColor();
+        int selectedColor = getResources().getColor(R.color.tab_selected);
+        
+        if (myCollectionColor == selectedColor) return 0;
+        if (sharedColor == selectedColor) return 1;
+        return 2;
     }
 
     private void initViews() {
@@ -57,12 +92,9 @@ public class CollaborationActivity extends AppCompatActivity {
         tabInvited = findViewById(R.id.tab_invited);
         tabIndicator = findViewById(R.id.tab_indicator);
 
-        // Initialize bottom navigation views
-        navHome = findViewById(R.id.nav_home);
-        navLibrary = findViewById(R.id.nav_library);
-        navProjects = findViewById(R.id.nav_projects);
-        navProfile = findViewById(R.id.nav_profile);
+        // Initialize FAB
         fabAdd = findViewById(R.id.fab_add);
+        containerCollections = findViewById(R.id.container_collections);
     }
 
     private void setupTabListeners() {
@@ -71,17 +103,10 @@ public class CollaborationActivity extends AppCompatActivity {
         tabInvited.setOnClickListener(v -> selectTab(2));
     }
 
-    private void setupBottomNavigationListeners() {
-        navHome.setOnClickListener(v -> selectBottomNav(0));
-        navLibrary.setOnClickListener(v -> selectBottomNav(1));
-        navProjects.setOnClickListener(v -> selectBottomNav(2));
-        navProfile.setOnClickListener(v -> selectBottomNav(3));
-    }
-
     private void setupFabListener() {
         fabAdd.setOnClickListener(v -> {
-            // Handle add new project/collection
-            // TODO: Implement add functionality
+            Intent intent = new Intent(this, CreateCollectionActivity.class);
+            startActivity(intent);
         });
     }
 
@@ -124,50 +149,95 @@ public class CollaborationActivity extends AppCompatActivity {
                 .start();
     }
 
-    private void selectBottomNav(int position) {
-        // Reset all bottom nav colors
-        resetBottomNavColors();
-
-        // Set selected bottom nav color
-        switch (position) {
-            case 0: // Home
-                TextView homeText = navHome.findViewById(R.id.text1);
-                if (homeText != null) homeText.setTextColor(getResources().getColor(R.color.tab_selected));
-                break;
-            case 1: // Library
-                TextView libraryText = navLibrary.findViewById(R.id.text1);
-                if (libraryText != null) libraryText.setTextColor(getResources().getColor(R.color.tab_selected));
-                break;
-            case 2: // Projects
-                TextView projectsText = navProjects.findViewById(R.id.text1);
-                if (projectsText != null) projectsText.setTextColor(getResources().getColor(R.color.tab_selected));
-                break;
-            case 3: // Profile
-                TextView profileText = navProfile.findViewById(R.id.text1);
-                if (profileText != null) profileText.setTextColor(getResources().getColor(R.color.tab_selected));
-                break;
-        }
-    }
-
-    private void resetBottomNavColors() {
-        // Reset all bottom navigation text colors to unselected
-        TextView homeText = navHome.findViewById(R.id.text1);
-        TextView libraryText = navLibrary.findViewById(R.id.text1);
-        TextView projectsText = navProjects.findViewById(R.id.text1);
-        TextView profileText = navProfile.findViewById(R.id.text1);
-
-        if (homeText != null) homeText.setTextColor(getResources().getColor(R.color.tab_unselected));
-        if (libraryText != null) libraryText.setTextColor(getResources().getColor(R.color.tab_unselected));
-        if (projectsText != null) projectsText.setTextColor(getResources().getColor(R.color.tab_unselected));
-        if (profileText != null) profileText.setTextColor(getResources().getColor(R.color.tab_unselected));
-    }
-
     private void handleTabContentChange(int position) {
-        // TODO: Implement content filtering based on selected tab
-        // For now, all tabs show the same content
-        // In the future, you can filter project cards based on:
-        // - My Collection: Show user's own projects
-        // - Shared: Show shared projects
-        // - Invited: Show projects user is invited to
+        loadCollectionsForTab(position);
+    }
+
+    private void loadCollectionsForTab(int position) {
+        if (containerCollections == null) return;
+        
+        // Prevent multiple simultaneous loads
+        if (isLoading) {
+            return;
+        }
+        
+        isLoading = true;
+        containerCollections.removeAllViews();
+
+        // Temporarily use test user ID since login is not implemented yet
+        String currentUid = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : "test_user_id";
+
+        firestore.collection("collections").get()
+                .addOnSuccessListener(snap -> {
+                    isLoading = false;
+                    // Show message if no collections
+                    if (snap.isEmpty()) {
+                        TextView emptyMsg = new TextView(this);
+                        emptyMsg.setText("No collections found");
+                        emptyMsg.setTextSize(16);
+                        emptyMsg.setPadding(32, 32, 32, 32);
+                        emptyMsg.setGravity(android.view.Gravity.CENTER);
+                        containerCollections.addView(emptyMsg);
+                        return;
+                    }
+
+                    for (QueryDocumentSnapshot doc : snap) {
+                        String ownerId = doc.getString("ownerId");
+
+                        // Simple filtering rules by tab
+                        boolean include = true;
+                        if (position == 0) { // My Collection
+                            include = currentUid.equals(ownerId);
+                        } else if (position == 1) { // Shared
+                            include = !currentUid.equals(ownerId);
+                        } else if (position == 2) { // Invited (approx: not owner)
+                            include = !currentUid.equals(ownerId);
+        }
+
+                        if (!include) continue;
+
+                        View card = getLayoutInflater().inflate(R.layout.item_collaboration_dashboard, containerCollections, false);
+
+                        TextView title = card.findViewById(R.id.tv_project_title);
+                        TextView owner = card.findViewById(R.id.tv_project_owner);
+                        TextView members = card.findViewById(R.id.tv_members);
+                        TextView papers = card.findViewById(R.id.tv_papers);
+                        android.widget.ProgressBar progressBar = card.findViewById(R.id.progress_bar);
+                        TextView tvProgress = card.findViewById(R.id.tv_progress_percentage);
+
+                        String name = doc.getString("name");
+                        String type = doc.getString("type");
+                        title.setText(name != null ? name : "Untitled");
+                        owner.setText(type != null ? type : "");
+                        members.setText("Members: —");
+                        papers.setText("Papers: —");
+                        
+                        // Set progress to 0% for new collections
+                        progressBar.setProgress(0);
+                        tvProgress.setText("0%");
+
+                        // Add click listener to open collection detail
+                        String collectionId = doc.getId();
+                        card.setOnClickListener(v -> {
+                            Intent intent = new Intent(CollaborationActivity.this, CollectionDetailActivity.class);
+                            intent.putExtra("collection_id", collectionId);
+                            intent.putExtra("collection_name", name);
+                            intent.putExtra("collection_type", type);
+                            startActivity(intent);
+                        });
+
+                        containerCollections.addView(card);
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    isLoading = false;
+                    // Handle error
+                    TextView errorMsg = new TextView(this);
+                    errorMsg.setText("Failed to load collections: " + e.getMessage());
+                    errorMsg.setTextSize(16);
+                    errorMsg.setPadding(32, 32, 32, 32);
+                    errorMsg.setGravity(android.view.Gravity.CENTER);
+                    containerCollections.addView(errorMsg);
+                });
     }
 }
