@@ -38,6 +38,8 @@ android {
 
 dependencies {
     implementation(project(":application"))
+    implementation(libs.dagger.hilt)
+    annotationProcessor(libs.dagger.hilt.compiler)
     implementation(project(":domain"))
     implementation(libs.dagger.hilt)
     annotationProcessor(libs.dagger.hilt.compiler)

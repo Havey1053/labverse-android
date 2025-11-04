@@ -15,6 +15,16 @@
     <style name="TextAppearance.LabVerse.4XL" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textSize">34sp</item>
     </style>
+    <style name="Widget.Labverse.Button.ElevatedButton" parent="Widget.Material3.Button.ElevatedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:backgroundTint">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorBackground</item>
+        <item name="android:elevation">8dp</item>
+    </style>
+    <style name="Widget.LabVerse.TextInputLayout.OutlinedBox.ExposedDropdownMenu" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="backgroundTint">@color/white</item>
+    </style>
     <style name="Widget.LabVerse.TextInputLayout.OutlinedBox" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxCornerRadiusTopStart">8dp</item>
         <item name="boxCornerRadiusTopEnd">8dp</item>

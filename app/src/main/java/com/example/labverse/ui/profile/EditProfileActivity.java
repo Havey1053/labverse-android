@@ -9,7 +9,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import androidx.appcompat.widget.AppCompatButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -20,9 +19,8 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 import com.example.labverse.R;
-import com.example.labverse.data.model.UserProfile;
+import com.example.labverse.data.model.User;
 import com.example.labverse.data.repository.UserProfileRepository;
-import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import java.io.InputStream;
@@ -272,13 +270,13 @@ public class EditProfileActivity extends AppCompatActivity {
             }
         }
 
-        UserProfile profile = new UserProfile();
-        profile.fullName = fullName;
-        profile.email = email;
-        profile.institution = institution;
-        profile.bio = bio;
-        profile.interests = interests;
-        profile.avatarUri = selectedAvatarUri != null ? selectedAvatarUri.toString() : null;
+        User profile = new User();
+        profile.setName(fullName);
+        profile.setEmail(email);
+        profile.setInstitution(institution);
+        profile.setBio(bio);
+        profile.setInterests(interests);
+        profile.setAvatarUri(selectedAvatarUri != null ? selectedAvatarUri.toString() : null);
 
         String userId = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : "test_user_id";
         profileRepository.saveProfile(userId, profile)

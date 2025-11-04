@@ -20,7 +20,16 @@
     <string name="prompt_role">Role</string>
     <string name="prompt_confirm_password">Confirm Password</string>
     <string name="prompt_full_name_hint">John Doe</string>
-    
+    <string name="don_t_have_account">Don\'t have an account?</string>
+    <string name="join_us">Join Us</string>
+    <string name="i_agree_to_the_terms_of_services_and_privacy_policy">I agree to the <font color="#1976D2">Terms of services</font> and <font color="#1976D2">Privacy Policy</font>.</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="default_web_client_id">160464154255-en881jcn8fds00vctoe6qcie7k68j0hv.apps.googleusercontent.com</string>
+    <string name="login_with_google_failed">Login with Google failed.</string>
+    <string name="already_have_an_account">Already have an account?</string>
+    <string name="login">Login</string>
+    <string name="confirm_password">Confirm Password</string>
+
     <!-- Collaboration Activity Strings -->
     <string name="my_collection">My Collection</string>
     <string name="shared">Shared</string>
@@ -29,26 +38,26 @@
     <string name="library">Library</string>
     <string name="projects">Projects</string>
     <string name="profile">Profile</string>
-    
+
     <!-- Project Card Strings -->
     <string name="project_alpha_title">Project Alpha - AI Research</string>
     <string name="project_alpha_owner">Owner: Prof. Johnson</string>
     <string name="project_alpha_progress">75%</string>
     <string name="project_alpha_members">5 Members</string>
     <string name="project_alpha_papers">32 Papers</string>
-    
+
     <string name="project_quantum_title">Quantum Computing</string>
     <string name="project_quantum_owner">Owner: Dr. Julian</string>
     <string name="project_quantum_progress">50%</string>
     <string name="project_quantum_members">5 Members</string>
     <string name="project_quantum_papers">32 Papers</string>
-    
+
     <string name="project_energy_title">Renewable Energy</string>
     <string name="project_energy_owner">Owner: Prof. Johnson</string>
     <string name="project_energy_progress">25%</string>
     <string name="project_energy_members">5 Members</string>
     <string name="project_energy_papers">32 Papers</string>
-    
+
     <!-- Collection Detail Activity Strings -->
     <string name="back">Back</string>
     <string name="papers">Papers</string>
@@ -61,7 +70,7 @@
     <string name="active_now">Active now</string>
     <string name="last_active_format">Last active %1$s ago</string>
     <string name="papers_overdue_format">%1$d papers overdue</string>
-    
+
     <!-- Create Collection Activity Strings -->
     <string name="create_collection">Create Collection</string>
     <string name="collection_details">COLLECTION DETAILS</string>
@@ -81,7 +90,7 @@
     <string name="auto_assign_new_papers">Auto-assign new papers</string>
     <string name="create">Create</string>
     <string name="cancel">Cancel</string>
-    
+
     <!-- Edit Profile Strings -->
     <string name="edit_profile">Edit Profile</string>
     <string name="full_name_hint">John Doe</string>
@@ -94,14 +103,14 @@
     <string name="bio_about_optional">Bio / About (Optional)</string>
     <string name="bio_hint">Tell us about your work...</string>
     <string name="save_changes">Save Changes</string>
-    
+
     <!-- Forgot Password Strings -->
     <string name="forgot_password">Forgot Password</string>
     <string name="reset_your_password">Reset Your Password</string>
     <string name="reset_password_instruction">Enter your email address and we\'ll send you a link to reset your password.</string>
     <string name="send_reset_link">Send Reset Link</string>
     <string name="remember_password">Remember your password? Log in</string>
-    
+
     <!-- Update Password Strings -->
     <string name="update_password">Update Password</string>
     <string name="update_your_password">Update Your Password</string>

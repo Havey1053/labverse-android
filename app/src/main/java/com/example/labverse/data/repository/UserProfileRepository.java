@@ -1,12 +1,9 @@
 package com.example.labverse.data.repository;
 
-import com.example.labverse.data.model.UserProfile;
+import com.example.labverse.data.model.User;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
@@ -20,7 +17,7 @@ public class UserProfileRepository {
         this.firestore = firestore;
     }
 
-    public Task<Void> saveProfile(String userId, UserProfile profile) {
+    public Task<Void> saveProfile(String userId, User profile) {
         return firestore.collection("users").document(userId).set(profile.toMap());
     }
 
