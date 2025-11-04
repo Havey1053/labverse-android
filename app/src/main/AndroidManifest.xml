@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".LabVerseApplication"
         android:allowBackup="true"
@@ -12,16 +12,17 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Labverse">
-
         <activity
             android:name=".ui.signup.SignUpActivity"
-            android:parentActivityName=".ui.login.LoginActivity"
             android:exported="true"
             android:label="@string/title_activity_sign_up"/>
         <activity
             android:name=".ui.login.LoginActivity"
-            android:exported="true"
-            android:label="@string/title_activity_login">
+            android:exported="false"
+            android:label="@string/title_activity_login" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -29,9 +30,32 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity"
-            android:exported="false">
-        </activity>
+            android:name=".ui.profile.EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.collaboration.CollectionDetailActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".ui.collaboration.CollaborationActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".ui.collaboration.CreateCollectionActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".ui.collaboration.StatusOverviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.collaboration.StatusManagementActivity"
+            android:exported="true" />
+        <activity
+            android:name=".ui.collaboration.TeamProgressViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.collaboration.ProgressDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.ProfileDashboardActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
