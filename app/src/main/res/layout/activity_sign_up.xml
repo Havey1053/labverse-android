@@ -199,7 +199,6 @@
                         android:id="@+id/role"
                         android:layout_width="match_parent"
                         android:layout_height="60dp"
-                        android:completionHint="@string/prompt_role"
                         android:drawableStart="@drawable/ic_school_24"
                         android:drawablePadding="6dp"
                         android:hint="@string/prompt_role"
