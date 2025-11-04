@@ -86,7 +86,7 @@
                 <ImageView
                     android:layout_width="@dimen/icon_small"
                     android:layout_height="@dimen/icon_small"
-                    android:src="@drawable/ic_members"
+                    android:src="@drawable/ic_profile"
                     android:layout_marginEnd="@dimen/spacing_small" />
 
                 <TextView
@@ -110,7 +110,7 @@
                 <ImageView
                     android:layout_width="@dimen/icon_small"
                     android:layout_height="@dimen/icon_small"
-                    android:src="@drawable/ic_papers"
+                    android:src="@drawable/article"
                     android:layout_marginEnd="@dimen/spacing_small" />
 
                 <TextView

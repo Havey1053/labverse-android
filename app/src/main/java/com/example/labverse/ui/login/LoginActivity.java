@@ -1,7 +1,10 @@
 package com.example.labverse.ui.login;
 
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
@@ -26,5 +29,13 @@ public class LoginActivity extends AppCompatActivity {
         binding.setViewModel(loginViewModel);
         binding.setLifecycleOwner(this);
         setContentView(binding.getRoot());
+
+        TextView forgotPasswordText = findViewById(R.id.forgot_password_text);
+        if (forgotPasswordText != null) {
+            forgotPasswordText.setOnClickListener(v -> {
+                Intent intent = new Intent(this, ForgotPasswordActivity.class);
+                startActivity(intent);
+            });
+        }
     }
 }

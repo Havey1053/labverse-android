@@ -94,4 +94,19 @@
     <string name="bio_about_optional">Bio / About (Optional)</string>
     <string name="bio_hint">Tell us about your work...</string>
     <string name="save_changes">Save Changes</string>
+    
+    <!-- Forgot Password Strings -->
+    <string name="forgot_password">Forgot Password</string>
+    <string name="reset_your_password">Reset Your Password</string>
+    <string name="reset_password_instruction">Enter your email address and we\'ll send you a link to reset your password.</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="remember_password">Remember your password? Log in</string>
+    
+    <!-- Update Password Strings -->
+    <string name="update_password">Update Password</string>
+    <string name="update_your_password">Update Your Password</string>
+    <string name="update_password_instruction">Enter your new password below.</string>
+    <string name="enter_new_password">Enter new password</string>
+    <string name="re_enter_new_password">Re-enter new password</string>
+    <string name="update">Update</string>
 </resources>

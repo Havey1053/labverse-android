@@ -3,6 +3,7 @@ package com.example.labverse.ui.collaboration;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -17,6 +18,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.example.labverse.ui.profile.ProfileDashboardActivity;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -95,6 +97,13 @@ public class CollaborationActivity extends AppCompatActivity {
         // Initialize FAB
         fabAdd = findViewById(R.id.fab_add);
         containerCollections = findViewById(R.id.container_collections);
+        ImageView avatar = findViewById(R.id.header_profile_avatar);
+        if (avatar != null) {
+            avatar.setOnClickListener(v -> {
+                Intent intent = new Intent(this, ProfileDashboardActivity.class);
+                startActivity(intent);
+            });
+        }
     }
 
     private void setupTabListeners() {

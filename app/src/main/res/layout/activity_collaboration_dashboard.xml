@@ -61,6 +61,7 @@
 
                 <!-- Profile Avatar -->
                 <ImageView
+                    android:id="@+id/header_profile_avatar"
                     android:layout_width="@dimen/avatar_size"
                     android:layout_height="@dimen/avatar_size"
                     android:src="@drawable/ic_profile"

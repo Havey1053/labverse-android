@@ -1,18 +1,37 @@
 package com.example.labverse.ui.profile;
 
+import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import androidx.appcompat.widget.AppCompatButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 import com.example.labverse.R;
+import com.example.labverse.data.model.UserProfile;
+import com.example.labverse.data.repository.UserProfileRepository;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.inject.Inject;
+import dagger.hilt.android.AndroidEntryPoint;
 
+@AndroidEntryPoint
 public class EditProfileActivity extends AppCompatActivity {
 
     private ImageView backButton;
@@ -22,9 +41,36 @@ public class EditProfileActivity extends AppCompatActivity {
     private EditText editInstitution;
     private EditText editBio;
     private TextView addInterestButton;
-    private Button cancelButton;
+    private androidx.appcompat.widget.AppCompatButton cancelButton;
     private Button saveChangesButton;
     private LinearLayout interestsContainer;
+    private ImageView profileAvatar;
+    private Uri selectedAvatarUri;
+
+    @Inject
+    UserProfileRepository profileRepository;
+
+    @Inject
+    FirebaseAuth auth;
+
+    private final ActivityResultLauncher<Intent> pickImageLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Uri uri = result.getData().getData();
+                    if (uri != null) {
+                        try {
+                            getContentResolver().takePersistableUriPermission(uri,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            selectedAvatarUri = uri;
+                            loadImageFromUri(uri);
+                        } catch (SecurityException e) {
+                            selectedAvatarUri = uri;
+                            loadImageFromUri(uri);
+                        }
+                    }
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,11 +79,13 @@ public class EditProfileActivity extends AppCompatActivity {
 
         initializeViews();
         setupClickListeners();
+        loadExistingProfile();
     }
 
     private void initializeViews() {
         backButton = findViewById(R.id.back_button);
         editAvatarButton = findViewById(R.id.edit_avatar_button);
+        profileAvatar = findViewById(R.id.profile_avatar);
         editFullName = findViewById(R.id.edit_full_name);
         editEmail = findViewById(R.id.edit_email);
         editInstitution = findViewById(R.id.edit_institution);
@@ -47,7 +95,6 @@ public class EditProfileActivity extends AppCompatActivity {
         saveChangesButton = findViewById(R.id.save_changes_button);
         interestsContainer = findViewById(R.id.interests_container);
 
-        setupInterestClickListeners();
     }
 
     private void setupClickListeners() {
@@ -61,8 +108,10 @@ public class EditProfileActivity extends AppCompatActivity {
         editAvatarButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // TODO: Open image picker or camera
-                Toast.makeText(EditProfileActivity.this, "Select profile picture", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(Intent.ACTION_PICK);
+                intent.setType("image/*");
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                pickImageLauncher.launch(intent);
             }
         });
 
@@ -88,26 +137,6 @@ public class EditProfileActivity extends AppCompatActivity {
         });
     }
 
-    private void setupInterestClickListeners() {
-        // Setup click listeners for interest chips
-        for (int i = 1; i <= 3; i++) {
-            String resourceName = "interest_" + i;
-            int resId = getResources().getIdentifier(resourceName, "id", getPackageName());
-            if (resId != 0) {
-                TextView interestChip = findViewById(resId);
-                if (interestChip != null) {
-                    interestChip.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            // Remove the interest chip
-                            interestsContainer.removeView(v);
-                            Toast.makeText(EditProfileActivity.this, "Interest removed", Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                }
-            }
-        }
-    }
 
     private void showAddInterestDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -134,35 +163,82 @@ public class EditProfileActivity extends AppCompatActivity {
     private void addInterestChip(String interest) {
         TextView chip = new TextView(this);
         chip.setText(interest);
-        chip.setBackgroundResource(R.drawable.member_chip_background);
+        chip.setBackgroundResource(R.drawable.interest_chip_background);
         chip.setTextColor(getResources().getColor(R.color.white));
         chip.setTextSize(14);
-        chip.setPadding(
-            (int) getResources().getDimension(R.dimen.spacing_medium),
-            (int) getResources().getDimension(R.dimen.spacing_small),
-            (int) getResources().getDimension(R.dimen.spacing_medium),
-            (int) getResources().getDimension(R.dimen.spacing_small)
-        );
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        int margin = (int) getResources().getDimension(R.dimen.spacing_small);
-        params.setMargins(0, 0, margin, margin);
-        chip.setLayoutParams(params);
-
-        // Add icon programmatically
+        chip.setPadding(12, 8, 32, 8);
         chip.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_close, 0);
-        chip.setCompoundDrawablePadding((int) getResources().getDimension(R.dimen.spacing_small));
+        chip.setCompoundDrawablePadding(8);
         chip.setCompoundDrawableTintList(getResources().getColorStateList(R.color.white));
 
-        chip.setOnClickListener(v -> {
-            interestsContainer.removeView(chip);
-            Toast.makeText(this, "Interest removed", Toast.LENGTH_SHORT).show();
-        });
+        interestsContainer.post(() -> {
+            int containerWidth = interestsContainer.getWidth();
+            if (containerWidth == 0) {
+                containerWidth = interestsContainer.getMeasuredWidth();
+            }
+            if (containerWidth == 0) {
+                containerWidth = getResources().getDisplayMetrics().widthPixels - 64;
+            }
 
-        interestsContainer.addView(chip);
+            LinearLayout currentRow = null;
+            int rowCount = interestsContainer.getChildCount();
+            if (rowCount > 0) {
+                currentRow = (LinearLayout) interestsContainer.getChildAt(rowCount - 1);
+            }
+
+            if (currentRow == null) {
+                currentRow = createNewRow();
+                interestsContainer.addView(currentRow);
+            }
+
+            chip.measure(View.MeasureSpec.makeMeasureSpec(containerWidth, View.MeasureSpec.AT_MOST),
+                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int chipWidth = chip.getMeasuredWidth();
+            int currentRowWidth = getCurrentRowWidth(currentRow);
+
+            if (currentRowWidth + chipWidth + 8 > containerWidth && currentRow.getChildCount() > 0) {
+                currentRow = createNewRow();
+                interestsContainer.addView(currentRow);
+            }
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 0, 8, 8);
+            chip.setLayoutParams(params);
+
+            chip.setOnClickListener(v -> {
+                LinearLayout parentRow = (LinearLayout) chip.getParent();
+                parentRow.removeView(chip);
+                if (parentRow.getChildCount() == 0) {
+                    interestsContainer.removeView(parentRow);
+                }
+            });
+
+            currentRow.addView(chip);
+        });
+    }
+
+    private LinearLayout createNewRow() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        row.setLayoutParams(params);
+        return row;
+    }
+
+    private int getCurrentRowWidth(LinearLayout row) {
+        if (row == null || row.getChildCount() == 0) return 0;
+        int width = 0;
+        for (int i = 0; i < row.getChildCount(); i++) {
+            View child = row.getChildAt(i);
+            width += child.getMeasuredWidth() + 8;
+        }
+        return width;
     }
 
     private void saveProfileChanges() {
@@ -182,12 +258,86 @@ public class EditProfileActivity extends AppCompatActivity {
             editEmail.requestFocus();
             return;
         }
+        List<String> interests = new ArrayList<>();
+        for (int i = 0; i < interestsContainer.getChildCount(); i++) {
+            View row = interestsContainer.getChildAt(i);
+            if (row instanceof LinearLayout) {
+                LinearLayout rowLayout = (LinearLayout) row;
+                for (int j = 0; j < rowLayout.getChildCount(); j++) {
+                    View chip = rowLayout.getChildAt(j);
+                    if (chip instanceof TextView) {
+                        interests.add(((TextView) chip).getText().toString());
+                    }
+                }
+            }
+        }
 
-        // TODO: Implement actual save logic to Firebase or backend
-        Toast.makeText(this, "Profile changes saved successfully", Toast.LENGTH_SHORT).show();
-        
-        // Return to previous screen
-        finish();
+        UserProfile profile = new UserProfile();
+        profile.fullName = fullName;
+        profile.email = email;
+        profile.institution = institution;
+        profile.bio = bio;
+        profile.interests = interests;
+        profile.avatarUri = selectedAvatarUri != null ? selectedAvatarUri.toString() : null;
+
+        String userId = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : "test_user_id";
+        profileRepository.saveProfile(userId, profile)
+                .addOnSuccessListener(unused -> {
+                    Toast.makeText(this, "Profile changes saved successfully", Toast.LENGTH_SHORT).show();
+                    setResult(Activity.RESULT_OK);
+                    finish();
+                })
+                .addOnFailureListener(e -> Toast.makeText(this, "Failed to save profile", Toast.LENGTH_SHORT).show());
+    }
+
+    private void loadExistingProfile() {
+        String userId = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : "test_user_id";
+        profileRepository.getProfile(userId)
+                .addOnSuccessListener(this::applyProfile);
+    }
+
+    private void applyProfile(DocumentSnapshot doc) {
+        if (!doc.exists()) return;
+        String fullName = doc.getString("fullName");
+        String email = doc.getString("email");
+        String institution = doc.getString("institution");
+        String bio = doc.getString("bio");
+        List<String> interests = (List<String>) doc.get("interests");
+        String avatarUri = doc.getString("avatarUri");
+
+        if (fullName != null) editFullName.setText(fullName);
+        if (email != null) editEmail.setText(email);
+        if (institution != null) editInstitution.setText(institution);
+        if (bio != null) editBio.setText(bio);
+        if (interests != null) {
+            interestsContainer.removeAllViews();
+            for (String interest : interests) {
+                addInterestChip(interest);
+            }
+        }
+        if (avatarUri != null) {
+            selectedAvatarUri = Uri.parse(avatarUri);
+            loadImageFromUri(selectedAvatarUri);
+        }
+    }
+
+    private void loadImageFromUri(Uri uri) {
+        try {
+            ContentResolver resolver = getContentResolver();
+            InputStream inputStream = resolver.openInputStream(uri);
+            if (inputStream != null) {
+                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+                profileAvatar.setImageBitmap(bitmap);
+                inputStream.close();
+            } else {
+                profileAvatar.setImageURI(uri);
+            }
+        } catch (Exception e) {
+            try {
+                profileAvatar.setImageURI(uri);
+            } catch (Exception ex) {
+            }
+        }
     }
 }
 

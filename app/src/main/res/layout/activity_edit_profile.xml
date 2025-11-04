@@ -164,64 +164,9 @@
             android:id="@+id/interests_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:layout_marginBottom="16dp"
             android:minHeight="56dp">
-
-            <!-- Interest chips will be added here programmatically -->
-            <TextView
-                android:id="@+id/interest_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/interest_chip_background"
-                android:text="Artificial Intelligence"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:paddingStart="12dp"
-                android:paddingEnd="32dp"
-                android:paddingVertical="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="8dp"
-                android:drawableEnd="@drawable/ic_close"
-                android:drawablePadding="8dp"
-                android:drawableTint="@color/white"
-                android:visibility="visible" />
-
-            <TextView
-                android:id="@+id/interest_2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/interest_chip_background"
-                android:text="Machine Learning"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:paddingStart="12dp"
-                android:paddingEnd="32dp"
-                android:paddingVertical="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="8dp"
-                android:drawableEnd="@drawable/ic_close"
-                android:drawablePadding="8dp"
-                android:drawableTint="@color/white"
-                android:visibility="visible" />
-
-            <TextView
-                android:id="@+id/interest_3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/interest_chip_background"
-                android:text="Data Science"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:paddingStart="12dp"
-                android:paddingEnd="32dp"
-                android:paddingVertical="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="8dp"
-                android:drawableEnd="@drawable/ic_close"
-                android:drawablePadding="8dp"
-                android:drawableTint="@color/white"
-                android:visibility="visible" />
         </LinearLayout>
 
         <LinearLayout
@@ -281,14 +226,18 @@
             android:layout_marginBottom="32dp" />
 
         <!-- Action Buttons -->
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/cancel_button"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="@string/cancel"
             android:textSize="16sp"
-            android:textColor="@color/text_primary"
-            android:background="@drawable/button_cancel_background_new"
+            android:textStyle="bold"
+            android:textColor="@color/primary_blue"
+            android:background="@drawable/button_cancel_simple"
+            android:backgroundTint="@null"
+            android:stateListAnimator="@null"
+            style="@style/Widget.AppCompat.Button.Borderless"
             android:layout_marginBottom="12dp" />
 
         <Button
