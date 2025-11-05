@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/navigation_home"
-        android:icon="@drawable/ic_home"
-        android:title="Home" />
-    <item
-        android:id="@+id/navigation_library"
-        android:icon="@drawable/ic_book"
-        android:title="Library" />
-    <item
-        android:id="@+id/placeholder"
-        android:title=""
-        android:enabled="false"/>
-    <item
         android:id="@+id/navigation_projects"
         android:icon="@drawable/ic_folder"
         android:title="Projects" />
@@ -20,4 +8,8 @@
         android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_person"
         android:title="Profile" />
+    <item
+        android:id="@+id/navigation_right_none"
+        android:title=""
+        android:visible="false" />
 </menu>
