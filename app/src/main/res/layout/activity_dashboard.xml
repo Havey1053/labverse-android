@@ -17,11 +17,11 @@
         app:elevation="0dp">
 
         <include layout="@layout/include_header" />
+
         <include layout="@layout/include_tabs" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_content"
@@ -72,6 +72,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="234"
+                            android:textColor="@color/black_1"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -79,7 +80,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Total Papers"
-                            android:textColor="@color/grey_2"
+                            android:textColor="@color/black"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -104,6 +105,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="12"
+                            android:textColor="@color/black_1"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -111,7 +113,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Reading"
-                            android:textColor="@color/grey_2"
+                            android:textColor="@color/black"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -135,6 +137,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="222"
+                            android:textColor="@color/black_1"
                             android:textSize="20sp"
                             android:textStyle="bold" />
 
@@ -142,7 +145,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Read"
-                            android:textColor="@color/grey_2"
+                            android:textColor="@color/black"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -160,6 +163,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Recently Added"
+                    android:textColor="@color/black"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -172,281 +176,13 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_papers"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="88dp"
-                android:divider="@android:color/transparent"
-                android:orientation="vertical"
-                android:showDividers="none">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="@android:color/white"
-                    app:cardCornerRadius="12dp"
-                    app:strokeColor="@color/grey_5"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Advancements in Quantum Computing"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Smith, J., et al. • Nature, 2023"
-                                    android:textColor="@color/grey_2"
-                                    android:textSize="12sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/pill_primary"
-                                android:paddingLeft="8dp"
-                                android:paddingTop="4dp"
-                                android:paddingRight="8dp"
-                                android:paddingBottom="4dp"
-                                android:text="67%"
-                                android:textColor="@color/colorPrimary"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/chip_priority_1"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/pill_error"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:paddingLeft="8dp"
-                                android:paddingTop="4dp"
-                                android:paddingRight="8dp"
-                                android:paddingBottom="4dp"
-                                android:text="High"
-                                android:textColor="@color/semanticError"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="@android:color/white"
-                    app:cardCornerRadius="12dp"
-                    app:strokeColor="@color/grey_5"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="The Future of Artificial Intelligence"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Johnson, A., et al. • Science, 2022"
-                                    android:textColor="@color/grey_2"
-                                    android:textSize="12sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/pill_success"
-                                android:paddingLeft="8dp"
-                                android:paddingTop="4dp"
-                                android:paddingRight="8dp"
-                                android:paddingBottom="4dp"
-                                android:text="Read"
-                                android:textColor="@color/semanticSuccess"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/chip_priority_2"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/pill_warning"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:paddingLeft="8dp"
-                                android:paddingTop="4dp"
-                                android:paddingRight="8dp"
-                                android:paddingBottom="4dp"
-                                android:text="Med"
-                                android:textColor="@color/semanticWarning"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="@android:color/white"
-                    app:cardCornerRadius="12dp"
-                    app:strokeColor="@color/grey_5"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Breakthroughs in Genetic Engineering"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Williams, L., et al. • Cell, 2024"
-                                    android:textColor="@color/grey_2"
-                                    android:textSize="12sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/pill_info"
-                                android:paddingLeft="8dp"
-                                android:paddingTop="4dp"
-                                android:paddingRight="8dp"
-                                android:paddingBottom="4dp"
-                                android:text="New"
-                                android:textColor="@color/semanticInfo"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/chip_priority_3"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@drawable/pill_neutral"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:paddingLeft="8dp"
-                                android:paddingTop="4dp"
-                                android:paddingRight="8dp"
-                                android:paddingBottom="4dp"
-                                android:text="Low"
-                                android:textColor="@color/grey_3"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </LinearLayout>
+                android:nestedScrollingEnabled="false"
+                android:clipToPadding="false" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -470,76 +206,76 @@
             android:id="@+id/row_upload"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="8dp"
-            android:background="@android:color/transparent"
-            app:layout_constraintBottom_toTopOf="@id/row_collection"
-            app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="24dp"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="20dp"
+            android:background="@android:color/transparent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            app:layout_constraintBottom_toTopOf="@id/row_collection"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <TextView
                 android:id="@+id/label_upload"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
                 android:text="Upload Paper"
-                android:textColor="@color/grey_1"
-                android:textSize="18sp"
-                android:layout_marginEnd="16dp" />
+                android:textColor="@color/black"
+                android:textSize="18sp" />
 
             <ImageView
                 android:id="@+id/fab_upload"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:contentDescription="Upload Paper"
                 android:background="@drawable/circle_white_no_shadow"
+                android:contentDescription="Upload Paper"
                 android:padding="10dp"
                 app:srcCompat="@drawable/ic_upload"
-                app:tint="@color/grey_2" />
+                app:tint="@color/black_1" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/row_collection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="8dp"
-            android:background="@android:color/transparent"
-            app:layout_constraintBottom_toTopOf="@+id/bottom_anchor"
-            app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginEnd="24dp"
-            android:layout_marginBottom="32dp">
+            android:layout_marginBottom="32dp"
+            android:background="@android:color/transparent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/bottom_anchor"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <TextView
                 android:id="@+id/label_collection"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
                 android:text="Create Collection"
-                android:textColor="@color/grey_1"
-                android:textSize="18sp"
-                android:layout_marginEnd="16dp" />
+                android:textColor="@color/black_2"
+                android:textSize="18sp" />
 
             <ImageView
                 android:id="@+id/fab_collection"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:contentDescription="Create Collection"
                 android:background="@drawable/circle_white_no_shadow"
+                android:contentDescription="Create Collection"
                 android:padding="10dp"
                 app:srcCompat="@drawable/ic_collection"
-                app:tint="@color/grey_2" />
+                app:tint="@color/black_3" />
         </LinearLayout>
 
         <View
             android:id="@+id/bottom_anchor"
             android:layout_width="1dp"
             android:layout_height="1dp"
-            app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="120dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

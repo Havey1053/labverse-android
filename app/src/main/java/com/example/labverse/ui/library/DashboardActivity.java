@@ -1,11 +1,16 @@
 package com.example.labverse.ui.library;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.labverse.R;
+import com.example.labverse.ui.paper.PaperDetailActivity;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.tabs.TabLayout;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -21,6 +26,14 @@ public class DashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
 
+        androidx.recyclerview.widget.RecyclerView recycler = findViewById(R.id.recycler_papers);
+        recycler.setLayoutManager(new LinearLayoutManager(this));
+        PaperAdapter adapter = new PaperAdapter(paper -> navigateToPaperDetails());
+        recycler.setAdapter(adapter);
+
+        DashboardViewModel vm = new ViewModelProvider(this).get(DashboardViewModel.class);
+        vm.getPapers().observe(this, adapter::submitList);
+
         TabLayout tabLayout = findViewById(R.id.tab_layout);
         if (tabLayout.getTabCount() == 0) {
             tabLayout.addTab(tabLayout.newTab().setText("Recently Added"));
@@ -28,7 +41,40 @@ public class DashboardActivity extends AppCompatActivity {
             tabLayout.addTab(tabLayout.newTab().setText("Favorites"));
         }
 
-        // Speed-dial wiring
+        BottomNavigationView bottomNavLeft = findViewById(R.id.bottom_nav_left);
+        BottomNavigationView bottomNavRight = findViewById(R.id.bottom_nav_right);
+
+        bottomNavLeft.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.navigation_home || itemId == R.id.navigation_library) {
+                if (bottomNavRight.getSelectedItemId() != R.id.navigation_right_none) {
+                    bottomNavRight.setSelectedItemId(R.id.navigation_right_none);
+                }
+                handleNavigation(itemId);
+                return true;
+            } else if (itemId == R.id.navigation_left_none) {
+                return true;
+            }
+            return false;
+        });
+
+        bottomNavRight.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.navigation_projects || itemId == R.id.navigation_profile) {
+                if (bottomNavLeft.getSelectedItemId() != R.id.navigation_left_none) {
+                    bottomNavLeft.setSelectedItemId(R.id.navigation_left_none);
+                }
+                handleNavigation(itemId);
+                return true;
+            } else if (itemId == R.id.navigation_right_none) {
+                return true;
+            }
+            return false;
+        });
+
+        bottomNavLeft.setSelectedItemId(R.id.navigation_home);
+        bottomNavRight.setSelectedItemId(R.id.navigation_right_none);
+
         var scrim = findViewById(R.id.scrim);
         var group = findViewById(R.id.speed_dial_group);
         var fabMain = findViewById(R.id.fab_main);
@@ -62,6 +108,28 @@ public class DashboardActivity extends AppCompatActivity {
         });
     }
 
+    private void navigateToPaperDetails() {
+        Intent intent = new Intent(DashboardActivity.this, PaperDetailActivity.class);
+        startActivity(intent);
+    }
+
+    private boolean handleNavigation(int itemId) {
+        if (itemId == R.id.navigation_home) {
+            // Navigate to Home
+            return true;
+        } else if (itemId == R.id.navigation_library) {
+            // Already on Library (Dashboard)
+            return true;
+        } else if (itemId == R.id.navigation_projects) {
+            // Navigate to Projects
+            return true;
+        } else if (itemId == R.id.navigation_profile) {
+            // Navigate to Profile
+            return true;
+        }
+        return false;
+    }
+
     private void toggleSpeedDial(boolean expandIfCollapsed) {
         var scrim = findViewById(R.id.scrim);
         var group = findViewById(R.id.speed_dial_group);
@@ -70,7 +138,6 @@ public class DashboardActivity extends AppCompatActivity {
         var fabMain = (com.google.android.material.floatingactionbutton.FloatingActionButton) findViewById(R.id.fab_main);
 
         if (!isFabExpanded && expandIfCollapsed) {
-            // Expand
             isFabExpanded = true;
             scrim.setVisibility(android.view.View.VISIBLE);
             group.setVisibility(android.view.View.VISIBLE);
@@ -78,7 +145,6 @@ public class DashboardActivity extends AppCompatActivity {
             rowUpload.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.item_slide_up_in));
             fabMain.setImageResource(R.drawable.ic_close);
         } else if (isFabExpanded) {
-            // Collapse
             isFabExpanded = false;
             rowUpload.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.item_slide_down_out));
             rowCollection.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.item_slide_down_out));
