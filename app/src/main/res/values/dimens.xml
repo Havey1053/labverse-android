@@ -36,4 +36,9 @@
     <dimen name="spacing_small">8dp</dimen>
     <dimen name="spacing_medium">16dp</dimen>
     <dimen name="spacing_large">24dp</dimen>
+
+    <!-- Slider -->
+    <dimen name="slider_track_height">6dp</dimen>
+    <dimen name="slider_thumb_radius">10dp</dimen>
+    <dimen name="slider_halo_radius">0dp</dimen> <!-- tắt halo -->
 </resources>

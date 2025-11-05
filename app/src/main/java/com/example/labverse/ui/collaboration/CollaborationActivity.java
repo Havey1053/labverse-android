@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.labverse.R;
+import com.example.labverse.ui.search.SearchPapersActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -33,6 +34,8 @@ public class CollaborationActivity extends AppCompatActivity {
 
     // Floating Action Button
     private FloatingActionButton fabAdd;
+
+    private ImageView searchIcon;
 
     // Data container
     private LinearLayout containerCollections;
@@ -58,6 +61,7 @@ public class CollaborationActivity extends AppCompatActivity {
         initViews();
         setupTabListeners();
         setupFabListener();
+        setupSearchListener();
 
         auth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
@@ -96,6 +100,7 @@ public class CollaborationActivity extends AppCompatActivity {
 
         // Initialize FAB
         fabAdd = findViewById(R.id.fab_add);
+        searchIcon = findViewById(R.id.search_icon);
         containerCollections = findViewById(R.id.container_collections);
         ImageView avatar = findViewById(R.id.header_profile_avatar);
         if (avatar != null) {
@@ -115,6 +120,13 @@ public class CollaborationActivity extends AppCompatActivity {
     private void setupFabListener() {
         fabAdd.setOnClickListener(v -> {
             Intent intent = new Intent(this, CreateCollectionActivity.class);
+            startActivity(intent);
+        });
+    }
+
+    private void setupSearchListener(){
+        searchIcon.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SearchPapersActivity.class);
             startActivity(intent);
         });
     }

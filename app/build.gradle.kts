@@ -49,7 +49,9 @@ dependencies {
     implementation(libs.credentials)
     implementation(libs.credentials.play.services)
     implementation(libs.googleid)
-
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
