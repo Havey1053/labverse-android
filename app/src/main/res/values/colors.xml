@@ -16,4 +16,13 @@
     <color name="grey_3">#828282</color>
     <color name="grey_4">#BDBDBD</color>
     <color name="grey_5">#E0E0E0</color>
+
+    <color name="colorPrimaryDark">#0D5AAB</color>
+    <color name="colorAccent">#93C5FD</color>
+    <color name="background_light">#f6f7f8</color>
+    <color name="soft_blue">#e7f1fc</color>
+    <color name="medium_gray">#6b7280</color>
+    <color name="light_gray">#e5e7eb</color>
+    <color name="priority_high_text">#EB5757</color>
+    <color name="priority_high_bg">#1AEB5757</color>
 </resources>
