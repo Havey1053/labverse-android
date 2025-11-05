@@ -3,10 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
     <data>
+        <import type="android.view.View" />
+        <variable
+            name="activity"
+            type="com.example.labverse.ui.login.LoginActivity" />
         <variable
             name="viewModel"
             type="com.example.labverse.ui.login.LoginViewModel" />
     </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
@@ -30,7 +35,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.25" />
+            app:layout_constraintVertical_bias="0.2" />
 
         <TextView
             android:id="@+id/title_login"
@@ -57,82 +62,91 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/title_login" />
 
-        <EditText
-            android:id="@+id/username"
-            android:text="@{viewModel.email}"
+        <LinearLayout
+            android:id="@+id/login_form"
             android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="16dp"
-            android:autofillHints="@string/prompt_email"
-            android:background="@drawable/custom_edit_text"
-            android:backgroundTint="@color/white"
-            android:drawableStart="@drawable/email_icon"
-            android:drawablePadding="8dp"
-            android:elevation="2dp"
-            android:hint="@string/prompt_email"
-            android:inputType="textEmailAddress"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:selectAllOnFocus="true"
-            android:singleLine="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/p_activity_login" />
-
-        <EditText
-            android:id="@+id/password"
-            android:text="@{viewModel.password}"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="16dp"
-            android:autofillHints="@string/prompt_password"
-            android:background="@drawable/custom_edit_text"
-            android:backgroundTint="@color/white"
-            android:drawableStart="@drawable/eye_1_icon"
-            android:drawablePadding="8dp"
-            android:elevation="2dp"
-            android:hint="@string/prompt_password"
-            android:imeActionLabel="@string/action_sign_in_short"
-            android:imeOptions="actionDone"
-            android:inputType="textPassword"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:selectAllOnFocus="true"
-            android:singleLine="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/username" />
-
-        <Button
-            android:id="@+id/login"
-            android:layout_width="0dp"
-            android:layout_gravity="start"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:elevation="2dp"
-            android:text="@string/action_sign_in_short"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:onClick="@{() -> viewModel.onLoginBtnClick()}"
+            android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/password" />
+            app:layout_constraintTop_toBottomOf="@+id/p_activity_login">
 
-        <ProgressBar
-            android:id="@+id/loading"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="64dp"
-            android:layout_marginBottom="64dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="@+id/password"
-            app:layout_constraintStart_toStartOf="@+id/password"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.3" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxBackgroundColor="@color/white">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="@string/prompt_email"
+                    android:drawableStart="@drawable/ic_email"
+                    android:drawablePadding="8dp"
+                    android:elevation="2dp"
+                    android:hint="@string/prompt_email"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    android:text="@={viewModel.email}" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:boxBackgroundColor="@color/white"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:passwordToggleEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_lock_24"
+                    android:drawablePadding="8dp"
+                    android:hint="@string/prompt_password"
+                    android:imeActionLabel="@string/action_sign_in_short"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:text="@={viewModel.password}"
+                    app:elevation="14dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/error_msg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@{viewModel.status.errorMessage}"
+                android:textAlignment="center"
+                android:textColor="@color/semanticError"
+                android:textSize="14sp"
+                android:visibility="@{viewModel.status != null &amp;&amp; viewModel.status.errorMessage != null ? View.VISIBLE : View.GONE}" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/login"
+                style="@style/Widget.Labverse.Button.ElevatedButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="16dp"
+                android:enabled="@{!viewModel.status.loading}"
+                android:onClick="@{viewModel::onLoginBtnClick}"
+                android:text="@string/action_sign_in_short"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
 
         <View
             android:id="@+id/divider"
@@ -143,7 +157,7 @@
             android:background="?android:attr/listDivider"
             app:layout_constraintEnd_toStartOf="@+id/or"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/login" />
+            app:layout_constraintTop_toBottomOf="@+id/login_form" />
 
         <TextView
             android:id="@+id/or"
@@ -156,7 +170,7 @@
             android:typeface="normal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/login" />
+            app:layout_constraintTop_toBottomOf="@+id/login_form" />
 
         <View
             android:id="@+id/divider2"
@@ -167,18 +181,21 @@
             android:background="?android:attr/listDivider"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/or"
-            app:layout_constraintTop_toBottomOf="@+id/login" />
+            app:layout_constraintTop_toBottomOf="@+id/login_form" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/login_with_google"
+            style="@style/Widget.Labverse.Button.ElevatedButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:layout_marginTop="12dp"
             android:backgroundTint="@color/white"
             android:drawableTint="@null"
+            android:elevation="12dp"
             android:text="@string/continue_with_google"
             android:textColor="@color/black_2"
-            app:icon="@drawable/google_icon_logo"
+            android:textSize="16sp"
+            app:icon="@drawable/ic_google_colored_logo"
             app:iconGravity="textStart"
             app:iconPadding="16dp"
             app:iconSize="16dp"
@@ -188,15 +205,35 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/or" />
 
-        <TextView
-            android:id="@+id/sign_up_text"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/dont_have_account"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/sign_up_text"
+            android:gravity="center"
+            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/login_with_google" />
+            app:layout_constraintTop_toBottomOf="@+id/login_with_google">
+
+            <TextView
+                android:id="@+id/sign_up_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/don_t_have_account" />
+
+            <TextView
+                android:id="@+id/join_us"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:text="@string/join_us"
+                android:textColor="@color/colorPrimary" />
+        </LinearLayout>
+
 
         <TextView
             android:id="@+id/forgot_password_text"
@@ -206,7 +243,7 @@
             android:text="@string/forgot_password_text"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/sign_up_text" />
+            app:layout_constraintTop_toBottomOf="@+id/dont_have_account" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

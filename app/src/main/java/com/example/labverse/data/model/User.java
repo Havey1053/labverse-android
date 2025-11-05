@@ -3,7 +3,18 @@ package com.example.labverse.data.model;
 public class User {
     private String name;
     private String email;
-    private String password;
+    private String role;
+    private String institution;
+
+    public User() {
+    }
+
+    public User(String name, String email, String role, String institution) {
+        this.name = name;
+        this.email = email;
+        this.role = role;
+        this.institution = institution;
+    }
 
     public String getName() {
         return name;
@@ -21,11 +32,19 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getRole() {
+        return role;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getInstitution() {
+        return institution;
+    }
+
+    public void setInstitution(String institution) {
+        this.institution = institution;
     }
 }
