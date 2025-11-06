@@ -8,6 +8,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.labverse.R;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class ImportPaperActivity extends AppCompatActivity {
 
     @Override
