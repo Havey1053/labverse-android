@@ -1,10 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Labverse" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Base.Theme.Labverse" parent="Theme.Material3.Light.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorBackgroundFloating">@color/colorBackground</item>
+        <item name="sliderStyle">@style/Widget.App.Slider</item>
         <item name="bottomNavigationStyle">@style/Widget.Labverse.BottomNavigation.Transparent</item>
         <item name="bottomAppBarStyle">@style/Widget.Labverse.BottomAppBar</item>
     </style>

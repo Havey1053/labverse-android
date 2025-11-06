@@ -26,7 +26,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.login.UpdatePasswordActivity"
+            android:name=".ui.updatepassword.UpdatePasswordActivity"
             android:exported="false"
             android:label="@string/update_password" />
         <activity
