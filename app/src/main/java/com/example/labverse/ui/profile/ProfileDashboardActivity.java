@@ -14,12 +14,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.labverse.R;
 import com.example.labverse.data.repository.UserProfileRepository;
-import com.example.labverse.ui.login.UpdatePasswordActivity;
+import com.example.labverse.ui.login.LoginActivity;
+import com.example.labverse.ui.updatepassword.UpdatePasswordActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.io.InputStream;
-import java.util.List;
 
 import jakarta.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
@@ -122,8 +122,13 @@ public class ProfileDashboardActivity extends AppCompatActivity {
         signOutItem.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(ProfileDashboardActivity.this, "Sign Out clicked", Toast.LENGTH_SHORT).show();
-                // Implement sign out logic here
+                if (auth != null) {
+                    auth.signOut();
+                }
+                Intent intent = new Intent(ProfileDashboardActivity.this, LoginActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finishAffinity();
             }
         });
     }
