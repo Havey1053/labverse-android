@@ -80,7 +80,7 @@
                     app:layout_constraintTop_toBottomOf="@id/tv_year_label"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-
+                    style="@style/Widget.App.Slider"
                     android:valueFrom="2010"
                     android:valueTo="2022"
                     android:stepSize="1"
