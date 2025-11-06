@@ -178,7 +178,7 @@ public class CollectionDetailActivity extends AppCompatActivity {
     private View createPaperView(String title, String authors, String year, String journal) {
         // Inflate paper item layout
         LayoutInflater inflater = LayoutInflater.from(this);
-        View paperView = inflater.inflate(R.layout.item_paper, containerContent, false);
+        View paperView = inflater.inflate(R.layout.searched_item_paper, containerContent, false);
         
         // Find TextViews by ID
         TextView titleTextView = paperView.findViewById(R.id.tv_paper_title);
