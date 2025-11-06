@@ -15,6 +15,7 @@ googleid = "1.1.1"
 firebase = "34.3.0"
 googleGms = "4.4.3"
 daggerHilt = "2.57.1"
+roomVersion = "2.8.3"
 navigationFragment = "2.9.5"
 navigationUi = "2.9.5"
 
@@ -40,6 +41,8 @@ dagger-hilt = { group = "com.google.dagger", name = "hilt-android", version.ref 
 dagger-hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "daggerHilt" }
 navigation-fragment = { group = "androidx.navigation", name = "navigation-fragment", version.ref = "navigationFragment" }
 navigation-ui = { group = "androidx.navigation", name = "navigation-ui", version.ref = "navigationUi" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomVersion" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomVersion" }
 
 
 [plugins]
