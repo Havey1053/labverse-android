@@ -16,4 +16,22 @@
     <color name="grey_3">#828282</color>
     <color name="grey_4">#BDBDBD</color>
     <color name="grey_5">#E0E0E0</color>
+    
+    <!-- UI Colors for Collaboration Activity -->
+    <color name="primary_blue">#1976D2</color>
+    <color name="light_blue">#E3F2FD</color>
+    <color name="progress_blue">#1976D2</color>
+    <color name="progress_background">#E0E0E0</color>
+    <color name="text_primary">#1E1E1E</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="tab_selected">#1976D2</color>
+    <color name="tab_unselected">#9E9E9E</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="floating_button">#1976D2</color>
+
+    <!-- Slider -->
+    <color name="md_blue">#1976D2</color>       <!-- active color -->
+    <color name="track_gray">#E6EDF5</color>
+    <color name="light_blue_bg">#DBEAFE</color>
+    <color name="dark_blue_text">#2563EB</color>
 </resources>
