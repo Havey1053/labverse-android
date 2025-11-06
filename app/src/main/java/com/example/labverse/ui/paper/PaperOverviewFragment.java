@@ -10,13 +10,22 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.labverse.data.model.Paper;
+import com.example.labverse.data.model.ReadingProgress;
 import com.example.labverse.databinding.FragmentPaperOverviewBinding;
+import com.example.labverse.repository.ReadingProgressRepository;
 import com.google.android.material.chip.Chip;
 
+import javax.inject.Inject;
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class PaperOverviewFragment extends Fragment {
 
     private FragmentPaperOverviewBinding binding;
     private PaperDetailViewModel viewModel;
+    
+    @Inject
+    ReadingProgressRepository readingProgressRepository;
 
     @Nullable
     @Override
@@ -47,10 +56,19 @@ public class PaperOverviewFragment extends Fragment {
             binding.chipGroup.addView(chip);
         }
 
-        binding.readingStatusProgressText.setText(paper.getReadingStatus() + "% complete");
-        binding.readingProgressBar.setProgress(paper.getReadingStatus());
-        binding.priority.setText(paper.getPriority());
-        binding.dueDate.setText(paper.getDueDate());
+        ReadingProgress progress = readingProgressRepository.getProgressForPaper(paper.getId());
+        if (progress != null) {
+            int progressPercentage = progress.getProgressPercentage();
+            binding.readingStatusProgressText.setText(progressPercentage + "% complete");
+            binding.readingProgressBar.setProgress(progressPercentage);
+        } else {
+            binding.readingStatusProgressText.setText("0% complete");
+            binding.readingProgressBar.setProgress(0);
+        }
+
+        binding.priority.setText("N/A");
+        binding.dueDate.setText("N/A");
+        
         binding.abstractText.setText(paper.getAbstractText());
     }
 

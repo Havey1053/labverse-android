@@ -149,15 +149,18 @@ public class ImportPaperFragment extends Fragment {
     private void onImport() {
         // Build a temporary Paper; currently PaperDetail uses mock data.
         Paper temp = new Paper(
+                "imported_" + System.currentTimeMillis(),
                 "Imported Paper",
                 new ArrayList<>(),
                 selectedCollection,
-                pickedPdf != null ? pickedPdf.toString() : "",
-                new ArrayList<>(tags),
+                2024,
                 0,
-                "Med",
-                null,
-                ""
+                0,
+                "",
+                "",
+                "",
+                pickedPdf != null ? pickedPdf.toString() : "",
+                new ArrayList<>(tags)
         );
 
         // In future, pass via intent/serialization. For now just navigate.

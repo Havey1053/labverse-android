@@ -30,20 +30,24 @@ public class PaperDetailViewModel extends ViewModel {
 
     private void loadMockData() {
         // Mock Paper data from paper-detail.html
+        // Paper constructor: id, title, authors, journal, year, volume, issue, pages, doi, abstractText, pdfUrl, tags
         Paper mockPaper = new Paper(
+                "paper_transformer",
                 "Attention Is All You Need",
-                Arrays.asList("Ashish Vaswani, et al."),
-                "NeurIPS 2017",
+                Arrays.asList("Ashish Vaswani", "et al."),
+                "NeurIPS",
+                2017,
+                30,
+                1,
+                "5998-6008",
                 "10.48550/arXiv.1706.03762",
-                Arrays.asList("NLP", "Transformers", "Machine Learning"),
-                67,
-                "High",
-                "Oct 25, 2024",
                 "The dominant sequence transduction models are based on complex recurrent or convolutional neural " +
                         "networks that include an encoder and a decoder. The best performing models also connect the " +
                         "encoder and decoder through an attention mechanism. We propose a new simple network architecture, the " +
                         "Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions " +
-                        "entirely..."
+                        "entirely...",
+                null,
+                Arrays.asList("NLP", "Transformers", "Machine Learning")
         );
         paper.setValue(mockPaper);
 

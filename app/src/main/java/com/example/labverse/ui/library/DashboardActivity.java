@@ -32,7 +32,7 @@ public class DashboardActivity extends AppCompatActivity {
         recycler.setAdapter(adapter);
 
         DashboardViewModel vm = new ViewModelProvider(this).get(DashboardViewModel.class);
-        vm.getPapers().observe(this, adapter::submitList);
+        vm.getPaperDisplayItems().observe(this, adapter::submitList);
 
         TabLayout tabLayout = findViewById(R.id.tab_layout);
         if (tabLayout.getTabCount() == 0) {
