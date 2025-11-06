@@ -5,6 +5,7 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorBackgroundFloating">@color/colorBackground</item>
+        <item name="sliderStyle">@style/Widget.App.Slider</item>
     </style>
 
     <style name="Theme.Labverse" parent="Base.Theme.Labverse" />
