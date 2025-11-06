@@ -1,9 +1,8 @@
-package com.example.labverse.ui.login;
+package com.example.labverse.ui.updatepassword;
 
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import com.google.android.material.textfield.TextInputEditText;
