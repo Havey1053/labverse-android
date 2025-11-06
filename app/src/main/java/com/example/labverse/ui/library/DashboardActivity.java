@@ -99,7 +99,7 @@ public class DashboardActivity extends AppCompatActivity {
         });
 
         fabUpload.setOnClickListener(v -> {
-            android.widget.Toast.makeText(this, "Upload Paper", android.widget.Toast.LENGTH_SHORT).show();
+            startActivity(new android.content.Intent(this, com.example.labverse.ui.paper.ImportPaperActivity.class));
             toggleSpeedDial(false);
         });
         fabCollection.setOnClickListener(v -> {
