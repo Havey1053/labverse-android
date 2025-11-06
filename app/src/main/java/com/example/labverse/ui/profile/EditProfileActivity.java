@@ -296,14 +296,14 @@ public class EditProfileActivity extends AppCompatActivity {
 
     private void applyProfile(DocumentSnapshot doc) {
         if (!doc.exists()) return;
-        String fullName = doc.getString("fullName");
+        String name = doc.getString("name");
         String email = doc.getString("email");
         String institution = doc.getString("institution");
         String bio = doc.getString("bio");
         List<String> interests = (List<String>) doc.get("interests");
         String avatarUri = doc.getString("avatarUri");
 
-        if (fullName != null) editFullName.setText(fullName);
+        if (name != null) editFullName.setText(name);
         if (email != null) editEmail.setText(email);
         if (institution != null) editInstitution.setText(institution);
         if (bio != null) editBio.setText(bio);
@@ -324,8 +324,11 @@ public class EditProfileActivity extends AppCompatActivity {
             ContentResolver resolver = getContentResolver();
             InputStream inputStream = resolver.openInputStream(uri);
             if (inputStream != null) {
-                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
-                profileAvatar.setImageBitmap(bitmap);
+                Bitmap originalBitmap = BitmapFactory.decodeStream(inputStream);
+                if (originalBitmap != null) {
+                    Bitmap roundedBitmap = getRoundedBitmap(originalBitmap);
+                    profileAvatar.setImageBitmap(roundedBitmap);
+                }
                 inputStream.close();
             } else {
                 profileAvatar.setImageURI(uri);
@@ -337,6 +340,21 @@ public class EditProfileActivity extends AppCompatActivity {
             }
         }
     }
-}
 
+    private Bitmap getRoundedBitmap(Bitmap bitmap) {
+        int size = Math.min(bitmap.getWidth(), bitmap.getHeight());
+        Bitmap output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(output);
+        android.graphics.Paint paint = new android.graphics.Paint();
+        android.graphics.Rect rect = new android.graphics.Rect(0, 0, size, size);
+        float radius = size / 2f;
+        paint.setAntiAlias(true);
+        canvas.drawARGB(0, 0, 0, 0);
+        paint.setColor(0xFFFFFFFF);
+        canvas.drawCircle(radius, radius, radius, paint);
+        paint.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN));
+        canvas.drawBitmap(bitmap, rect, rect, paint);
+        return output;
+    }
+}
 

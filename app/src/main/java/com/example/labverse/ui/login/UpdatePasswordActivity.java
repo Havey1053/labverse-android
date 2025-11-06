@@ -1,10 +1,13 @@
 package com.example.labverse.ui.login;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageView;
+import com.google.android.material.textfield.TextInputEditText;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.labverse.R;
@@ -18,9 +21,16 @@ import jakarta.inject.Inject;
 public class UpdatePasswordActivity extends AppCompatActivity {
 
     private ImageView backButton;
-    private EditText newPasswordInput;
-    private EditText confirmPasswordInput;
+    private TextInputEditText newPasswordInput;
+    private TextInputEditText confirmPasswordInput;
     private Button updateButton;
+
+    private ImageView iconLength;
+    private ImageView iconLettersNumbers;
+    private ImageView iconSpecial;
+    private TextView textLength;
+    private TextView textLettersNumbers;
+    private TextView textSpecial;
 
     @Inject
     FirebaseAuth auth;
@@ -35,6 +45,8 @@ public class UpdatePasswordActivity extends AppCompatActivity {
 
         initializeViews();
         setupClickListeners();
+        setupPasswordValidation();
+        updateValidationUI("");
     }
 
     private void initializeViews() {
@@ -42,12 +54,54 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         newPasswordInput = findViewById(R.id.new_password_input);
         confirmPasswordInput = findViewById(R.id.confirm_password_input);
         updateButton = findViewById(R.id.update_button);
+
+        iconLength = findViewById(R.id.icon_length);
+        iconLettersNumbers = findViewById(R.id.icon_letters_numbers);
+        iconSpecial = findViewById(R.id.icon_special);
+        textLength = findViewById(R.id.text_length);
+        textLettersNumbers = findViewById(R.id.text_letters_numbers);
+        textSpecial = findViewById(R.id.text_special);
     }
 
     private void setupClickListeners() {
         backButton.setOnClickListener(v -> finish());
 
         updateButton.setOnClickListener(v -> updatePassword());
+    }
+
+    private void setupPasswordValidation() {
+        newPasswordInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                updateValidationUI(s.toString());
+            }
+        });
+    }
+
+    private void updateValidationUI(String password) {
+        boolean isValidLength = password.length() >= 8;
+        boolean hasLettersAndNumbers = password.matches(".*[A-Za-z].*") && password.matches(".*[0-9].*");
+        boolean hasSpecialChar = password.matches(".*[@#$%^&+=!*()_\\-\\[\\]{}|;:',.<>?/~`].*");
+
+        updateCondition(iconLength, textLength, isValidLength);
+        updateCondition(iconLettersNumbers, textLettersNumbers, hasLettersAndNumbers);
+        updateCondition(iconSpecial, textSpecial, hasSpecialChar);
+    }
+
+    private void updateCondition(ImageView icon, TextView text, boolean isValid) {
+        if (isValid) {
+            icon.setImageResource(R.drawable.ic_check);
+            text.setTextColor(getResources().getColor(R.color.semanticSuccess));
+        } else {
+            icon.setImageResource(R.drawable.ic_cross);
+            text.setTextColor(getResources().getColor(R.color.semanticError));
+        }
     }
 
     private void updatePassword() {
@@ -60,8 +114,24 @@ public class UpdatePasswordActivity extends AppCompatActivity {
             return;
         }
 
-        if (newPassword.length() < 6) {
-            newPasswordInput.setError("Password must be at least 6 characters");
+        boolean hasLength = newPassword.length() >= 8;
+        boolean hasAlphanumeric = newPassword.matches(".*[A-Za-z].*") && newPassword.matches(".*[0-9].*");
+        boolean hasSpecial = newPassword.matches(".*[@#$%^&+=!*()_\\-\\[\\]{}|;:',.<>?/~`].*");
+
+        if (!hasLength) {
+            newPasswordInput.setError("Password must be 8 characters or more");
+            newPasswordInput.requestFocus();
+            return;
+        }
+
+        if (!hasAlphanumeric) {
+            newPasswordInput.setError("Password must contain letters and numbers");
+            newPasswordInput.requestFocus();
+            return;
+        }
+
+        if (!hasSpecial) {
+            newPasswordInput.setError("Password must have special characters");
             newPasswordInput.requestFocus();
             return;
         }
@@ -78,21 +148,16 @@ public class UpdatePasswordActivity extends AppCompatActivity {
             return;
         }
 
-        user.updatePassword(newPassword)
+        firestore.collection("users").document(user.getUid())
+                .update("password", newPassword)
                 .addOnSuccessListener(unused -> {
-                    firestore.collection("users").document(user.getUid())
-                            .update("password", newPassword)
-                            .addOnSuccessListener(unused1 -> {
-                                Toast.makeText(this, "Password updated successfully", Toast.LENGTH_SHORT).show();
-                                finish();
-                            })
-                            .addOnFailureListener(e -> {
-                                Toast.makeText(this, "Failed to update password in database", Toast.LENGTH_SHORT).show();
-                            });
+                    Toast.makeText(this, "Password updated successfully", Toast.LENGTH_SHORT).show();
+                    finish();
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Failed to update password: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 }
+
 

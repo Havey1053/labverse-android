@@ -82,7 +82,7 @@
                 android:id="@+id/profile_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dr. Jane Researcher"
+                android:text=""
                 android:textSize="24sp"
                 android:textColor="@color/text_primary"
                 android:textStyle="bold"
@@ -92,7 +92,7 @@
                 android:id="@+id/profile_role"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Principal Investigator"
+                android:text=""
                 android:textSize="16sp"
                 android:textColor="@color/text_secondary"
                 android:layout_marginBottom="2dp" />
@@ -101,7 +101,7 @@
                 android:id="@+id/profile_affiliation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MIT — Computer Science Dept."
+                android:text=""
                 android:textSize="14sp"
                 android:textColor="@color/text_secondary"
                 android:layout_marginBottom="2dp" />
@@ -110,7 +110,7 @@
                 android:id="@+id/profile_email"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="jane.researcher@mit.edu"
+                android:text=""
                 android:textSize="14sp"
                 android:textColor="@color/text_secondary" />
         </LinearLayout>

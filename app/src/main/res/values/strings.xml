@@ -118,4 +118,7 @@
     <string name="enter_new_password">Enter new password</string>
     <string name="re_enter_new_password">Re-enter new password</string>
     <string name="update">Update</string>
+    <string name="password_condition_length">Password must be 8 characters or more</string>
+    <string name="password_condition_letters_numbers">Password must contain letters (A-z) and numbers</string>
+    <string name="password_condition_special">Password must have special characters (@, &amp;, !, ...)</string>
 </resources>

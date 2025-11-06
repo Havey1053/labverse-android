@@ -36,6 +36,7 @@ public class ProfileDashboardActivity extends AppCompatActivity {
     FirebaseAuth auth;
 
     private TextView nameView;
+    private TextView roleView;
     private TextView emailView;
     private TextView affiliationView;
     private ImageView avatarView;
@@ -60,6 +61,7 @@ public class ProfileDashboardActivity extends AppCompatActivity {
 
     private void initializeViews() {
         nameView = findViewById(R.id.profile_name);
+        roleView = findViewById(R.id.profile_role);
         emailView = findViewById(R.id.profile_email);
         affiliationView = findViewById(R.id.profile_affiliation);
         avatarView = findViewById(R.id.profile_avatar);
@@ -134,15 +136,49 @@ public class ProfileDashboardActivity extends AppCompatActivity {
     }
 
     private void applyProfile(DocumentSnapshot doc) {
-        if (!doc.exists()) return;
-        String fullName = doc.getString("fullName");
+        if (!doc.exists()) {
+            nameView.setText("");
+            roleView.setText("");
+            emailView.setText("");
+            affiliationView.setText("");
+            return;
+        }
+
+        String name = doc.getString("name");
         String email = doc.getString("email");
         String institution = doc.getString("institution");
+        String bio = doc.getString("bio");
         String avatarUri = doc.getString("avatarUri");
 
-        if (fullName != null) nameView.setText(fullName);
-        if (email != null) emailView.setText(email);
-        if (institution != null) affiliationView.setText(institution);
+        if (name != null && !name.isEmpty()) {
+            nameView.setText(name);
+        } else {
+            nameView.setText("");
+        }
+
+        if (bio != null && !bio.isEmpty()) {
+            roleView.setText(bio);
+        } else {
+            roleView.setText("");
+        }
+
+        if (email != null && !email.isEmpty()) {
+            emailView.setText(email);
+        } else {
+            String firebaseEmail = auth.getCurrentUser() != null ? auth.getCurrentUser().getEmail() : null;
+            if (firebaseEmail != null) {
+                emailView.setText(firebaseEmail);
+            } else {
+                emailView.setText("");
+            }
+        }
+
+        if (institution != null && !institution.isEmpty()) {
+            affiliationView.setText(institution);
+        } else {
+            affiliationView.setText("");
+        }
+
         if (avatarUri != null && avatarView != null) {
             loadImageFromUri(Uri.parse(avatarUri));
         }
@@ -153,9 +189,10 @@ public class ProfileDashboardActivity extends AppCompatActivity {
             ContentResolver resolver = getContentResolver();
             InputStream inputStream = resolver.openInputStream(uri);
             if (inputStream != null) {
-                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
-                if (bitmap != null) {
-                    avatarView.setImageBitmap(bitmap);
+                Bitmap originalBitmap = BitmapFactory.decodeStream(inputStream);
+                if (originalBitmap != null) {
+                    Bitmap roundedBitmap = getRoundedBitmap(originalBitmap);
+                    avatarView.setImageBitmap(roundedBitmap);
                     avatarView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 }
                 inputStream.close();
@@ -170,5 +207,21 @@ public class ProfileDashboardActivity extends AppCompatActivity {
             } catch (Exception ex) {
             }
         }
+    }
+
+    private Bitmap getRoundedBitmap(Bitmap bitmap) {
+        int size = Math.min(bitmap.getWidth(), bitmap.getHeight());
+        Bitmap output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(output);
+        android.graphics.Paint paint = new android.graphics.Paint();
+        android.graphics.Rect rect = new android.graphics.Rect(0, 0, size, size);
+        float radius = size / 2f;
+        paint.setAntiAlias(true);
+        canvas.drawARGB(0, 0, 0, 0);
+        paint.setColor(0xFFFFFFFF);
+        canvas.drawCircle(radius, radius, radius, paint);
+        paint.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN));
+        canvas.drawBitmap(bitmap, rect, rect, paint);
+        return output;
     }
 }
