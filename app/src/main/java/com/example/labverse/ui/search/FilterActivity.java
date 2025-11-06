@@ -10,7 +10,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.labverse.R;
-import com.example.labverse.data.model.PaperStatus;
 import com.example.labverse.data.model.FilterState;
 import com.example.labverse.data.repository.FilterRepository;
 import com.google.android.material.slider.RangeSlider;
@@ -102,9 +101,9 @@ public class FilterActivity extends AppCompatActivity {
         checkPNAS.setChecked(state.getJournals().contains("PNAS"));
 
         // Status
-        checkUnread.setChecked(state.getStatuses().contains(PaperStatus.UNREAD));
-        checkReading.setChecked(state.getStatuses().contains(PaperStatus.READING));
-        checkCompleted.setChecked(state.getStatuses().contains(PaperStatus.COMPLETED));
+        checkUnread.setChecked(state.getStatuses().contains("unread"));
+        checkReading.setChecked(state.getStatuses().contains("reading"));
+        checkCompleted.setChecked(state.getStatuses().contains("completed"));
     }
 
     private FilterState buildStateFromUi() {
@@ -121,10 +120,10 @@ public class FilterActivity extends AppCompatActivity {
         if (checkCell.isChecked()) journals.add("Cell");
         if (checkPNAS.isChecked()) journals.add("PNAS");
 
-        Set<PaperStatus> statuses = new HashSet<>();
-        if (checkUnread.isChecked()) statuses.add(PaperStatus.UNREAD);
-        if (checkReading.isChecked()) statuses.add(PaperStatus.READING);
-        if (checkCompleted.isChecked()) statuses.add(PaperStatus.COMPLETED);
+        Set<String> statuses = new HashSet<>();
+        if (checkUnread.isChecked()) statuses.add("unread");
+        if (checkReading.isChecked()) statuses.add("reading");
+        if (checkCompleted.isChecked()) statuses.add("completed");
 
         return new FilterState(minYear, maxYear, authors, journals, keywords, statuses);
     }

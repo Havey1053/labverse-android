@@ -33,11 +33,16 @@ android {
     }
     buildFeatures {
         dataBinding = true
+        viewBinding = true
     }
 }
 
 dependencies {
     implementation(project(":application"))
+
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
+
     implementation(libs.dagger.hilt)
     annotationProcessor(libs.dagger.hilt.compiler)
     implementation(project(":domain"))

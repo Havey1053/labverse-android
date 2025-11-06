@@ -57,6 +57,14 @@ public class LoginActivity extends AppCompatActivity {
         binding.joinUs.setOnClickListener(this::onSignUpClick);
         binding.forgotPasswordText.setOnClickListener(this::onForgotPasswordClick);
         binding.loginWithGoogle.setOnClickListener(this::onLoginWithGoogleClick);
+        loginViewModel.status.observe(this, state -> {
+            if (state.getData() != null) {
+                FirebaseUser user = auth.getCurrentUser();
+                if (user != null) {
+                    navigateToMainActivity();
+                }
+            }
+        });
     }
 
     @Override

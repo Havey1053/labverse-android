@@ -1,22 +1,21 @@
 package com.example.labverse.data.model;
 
-
 import java.util.HashSet;
 import java.util.Set;
 
 public class FilterState {
 
-    public static final int DEFAULT_MIN_YEAR = 2010;
-    public static final int DEFAULT_MAX_YEAR = 2022;
+    public static final int DEFAULT_MIN_YEAR = 2008;
+    public static final int DEFAULT_MAX_YEAR = 2024;
 
     private int minYear;
     private int maxYear;
     private Set<String> authors;
     private Set<String> journals;
     private Set<String> keywords;
-    private Set<PaperStatus> statuses;
+    private Set<String> statuses; // "unread", "reading", "completed", "on_hold"
 
-    public FilterState(int minYear, int maxYear, Set<String> authors, Set<String> journals, Set<String> keywords, Set<PaperStatus> statuses) {
+    public FilterState(int minYear, int maxYear, Set<String> authors, Set<String> journals, Set<String> keywords, Set<String> statuses) {
         this.minYear = minYear;
         this.maxYear = maxYear;
         this.authors = authors;
@@ -50,5 +49,5 @@ public class FilterState {
     public Set<String> getAuthors() { return authors; }
     public Set<String> getJournals() { return journals; }
     public Set<String> getKeywords() { return keywords; }
-    public Set<PaperStatus> getStatuses() { return statuses; }
+    public Set<String> getStatuses() { return statuses; }
 }
