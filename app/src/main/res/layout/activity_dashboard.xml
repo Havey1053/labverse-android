@@ -8,19 +8,6 @@
     android:background="@color/colorBackground"
     tools:context=".ui.library.DashboardActivity">
 
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/app_bar_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
-        android:fitsSystemWindows="true"
-        app:elevation="0dp">
-
-        <include layout="@layout/include_header" />
-
-        <include layout="@layout/include_tabs" />
-
-    </com.google.android.material.appbar.AppBarLayout>
 
 
     <androidx.core.widget.NestedScrollView
@@ -185,6 +172,20 @@
                 android:clipToPadding="false" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background_light"
+        android:fitsSystemWindows="true"
+        app:elevation="8dp">
+
+        <include layout="@layout/include_header" />
+
+        <include layout="@layout/include_tabs" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <include layout="@layout/include_bottom_nav" />
 

@@ -6,7 +6,9 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.labverse.databinding.ActivityPaperDetailBinding;
 import com.google.android.material.tabs.TabLayoutMediator;
+import dagger.hilt.android.AndroidEntryPoint;
 
+@AndroidEntryPoint
 public class PaperDetailActivity extends AppCompatActivity {
 
     private ActivityPaperDetailBinding binding;
