@@ -7,9 +7,12 @@
     <string name="action_sign_in_short">Log in</string>
     <string name="welcome">"Welcome !"</string>
     <string name="or">OR</string>
+    <string name="invalid_username">Not a valid username</string>
+    <string name="invalid_password">Password must be >5 characters</string>
     <string name="login_failed">"Login failed"</string>
     <string name="p_activity_login">Start explore and managing your research paper with LabVerse. </string>
     <string name="continue_with_google">Continue with Google</string>
+    <string name="sign_up_text">Don\'t have an account? <font color="#1976D2">Join us</font></string>
     <string name="forgot_password_text"><font color="#1976D2">Forgot your password?</font></string>
     <string name="title_activity_sign_up">Registration</string>
     <string name="full_name">Full Name</string>
@@ -37,4 +40,96 @@
     <string name="action_import">Import</string>
     <string name="action_cancel">Cancel</string>
     <string name="add_a_tag">Add a tag…</string>
+
+    <!-- Collaboration Activity Strings -->
+    <string name="my_collection">My Collection</string>
+    <string name="shared">Shared</string>
+    <string name="invited">Invited</string>
+    <string name="home">Home</string>
+    <string name="library">Library</string>
+    <string name="projects">Projects</string>
+    <string name="profile">Profile</string>
+
+    <!-- Project Card Strings -->
+    <string name="project_alpha_title">Project Alpha - AI Research</string>
+    <string name="project_alpha_owner">Owner: Prof. Johnson</string>
+    <string name="project_alpha_progress">75%</string>
+    <string name="project_alpha_members">5 Members</string>
+    <string name="project_alpha_papers">32 Papers</string>
+
+    <string name="project_quantum_title">Quantum Computing</string>
+    <string name="project_quantum_owner">Owner: Dr. Julian</string>
+    <string name="project_quantum_progress">50%</string>
+    <string name="project_quantum_members">5 Members</string>
+    <string name="project_quantum_papers">32 Papers</string>
+
+    <string name="project_energy_title">Renewable Energy</string>
+    <string name="project_energy_owner">Owner: Prof. Johnson</string>
+    <string name="project_energy_progress">25%</string>
+    <string name="project_energy_members">5 Members</string>
+    <string name="project_energy_papers">32 Papers</string>
+
+    <!-- Collection Detail Activity Strings -->
+    <string name="back">Back</string>
+    <string name="papers">Papers</string>
+    <string name="members">Members</string>
+    <string name="analytics">Analytics</string>
+    <string name="invite_members">Invite Members</string>
+    <string name="owner">Owner</string>
+    <string name="member">Member</string>
+    <string name="student">Student</string>
+    <string name="active_now">Active now</string>
+    <string name="last_active_format">Last active %1$s ago</string>
+    <string name="papers_overdue_format">%1$d papers overdue</string>
+
+    <!-- Create Collection Activity Strings -->
+    <string name="create_collection">Create Collection</string>
+    <string name="collection_details">COLLECTION DETAILS</string>
+    <string name="collection_name">Collection Name</string>
+    <string name="description_optional">Description (optional)</string>
+    <string name="collection_type">COLLECTION TYPE</string>
+    <string name="personal">Personal</string>
+    <string name="course_seminar">Course/Seminar</string>
+    <string name="lab_project">Lab Project</string>
+    <string name="journal_club">Journal Club</string>
+    <string name="initial_members">INITIAL MEMBERS</string>
+    <string name="add_members_by_email">Add members by email address</string>
+    <string name="add_another">Add another</string>
+    <string name="permissions">PERMISSIONS</string>
+    <string name="members_can_add_papers">Members can add papers</string>
+    <string name="members_can_comment">Members can comment</string>
+    <string name="auto_assign_new_papers">Auto-assign new papers</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Edit Profile Strings -->
+    <string name="edit_profile">Edit Profile</string>
+    <string name="full_name_hint">John Doe</string>
+    <string name="email_address">Email Address</string>
+    <string name="email_address_hint">name@example.com</string>
+    <string name="institution_affiliation">Institution / Affiliation</string>
+    <string name="institution_affiliation_hint">Your institution name</string>
+    <string name="research_interests">Research Interests</string>
+    <string name="add">Add</string>
+    <string name="bio_about_optional">Bio / About (Optional)</string>
+    <string name="bio_hint">Tell us about your work...</string>
+    <string name="save_changes">Save Changes</string>
+
+    <!-- Forgot Password Strings -->
+    <string name="forgot_password">Forgot Password</string>
+    <string name="reset_your_password">Reset Your Password</string>
+    <string name="reset_password_instruction">Enter your email address and we\'ll send you a link to reset your password.</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="remember_password">Remember your password? Log in</string>
+
+    <!-- Update Password Strings -->
+    <string name="update_password">Update Password</string>
+    <string name="update_your_password">Update Your Password</string>
+    <string name="update_password_instruction">Enter your new password below.</string>
+    <string name="enter_new_password">Enter new password</string>
+    <string name="re_enter_new_password">Re-enter new password</string>
+    <string name="update">Update</string>
+    <string name="password_condition_length">Password must be 8 characters or more</string>
+    <string name="password_condition_letters_numbers">Password must contain letters (A-z) and numbers</string>
+    <string name="password_condition_special">Password must have special characters (@, &amp;, !, ...)</string>
 </resources>
