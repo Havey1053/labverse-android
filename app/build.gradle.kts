@@ -70,7 +70,7 @@ dependencies {
 
     implementation("com.compdf:compdfkit:2.5.0")
     implementation("com.compdf:compdfkit-ui:2.5.0")
-    implementation("com.compdf:compdfkit-tools:2.5.0")
+    implementation("com.compdf:compdfkit-tools:2.5.1")
 
     implementation("com.github.bumptech.glide:glide:4.12.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.12.0")

@@ -39,6 +39,12 @@ public class PaperOverviewFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(PaperDetailViewModel.class);
         viewModel.getPaper().observe(getViewLifecycleOwner(), this::updateUi);
+
+        // Open PDF button -> launch PdfViewerActivity (picker inside)
+        binding.openPdfButton.setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(requireContext(), com.example.labverse.ui.paper.PdfViewerActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void updateUi(Paper paper) {
