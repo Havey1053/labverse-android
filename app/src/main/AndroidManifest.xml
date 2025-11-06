@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".LabVerseApplication"
         android:allowBackup="true"
@@ -69,5 +71,9 @@
         <activity
             android:name=".ui.paper.ImportPaperActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.paper.PdfViewerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Labverse" />
     </application>
 </manifest>
