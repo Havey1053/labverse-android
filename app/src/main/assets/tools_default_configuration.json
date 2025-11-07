@@ -1,0 +1,267 @@
+{
+  "modeConfig": {
+    "initialViewMode": "annotations",
+    "uiVisibilityMode": "automatic",
+    "availableViewModes": [
+      "viewer",
+      "annotations"
+    ]
+  },
+  "toolbarConfig": {
+    "mainToolbarVisible": false,
+    "contentEditorToolbarVisible": false,
+    "annotationToolbarVisible": true,
+    "formToolbarVisible": false,
+    "signatureToolbarVisible": false,
+    "showInkToggleButton": false,
+    "androidAvailableActions": [],
+    "iosLeftBarAvailableActions": [],
+    "iosRightBarAvailableActions": [],
+    "availableMenus": []
+  },
+  "annotationsConfig": {
+    "annotationAuthor": "User",
+    "availableTypes": [
+      "note",
+      "highlight",
+      "underline",
+      "strikeout"
+    ],
+    "availableTools": [
+      "undo",
+      "redo"
+    ],
+    "initAttribute": {
+      "note": { "color": "#1460F3", "alpha": 255 },
+      "highlight": { "color": "#1460F3", "alpha": 77 },
+      "underline": { "color": "#1460F3", "alpha": 77 },
+      "strikeout": { "color": "#1460F3", "alpha": 77 }
+    }
+  },
+  "contentEditorConfig": {
+    "availableTypes": [],
+    "availableTools": [],
+    "initAttribute": {}
+  },
+  "formsConfig": {
+    "availableTypes": [
+      "textField",
+      "checkBox",
+      "radioButton",
+      "listBox",
+      "comboBox",
+      "signaturesFields",
+      "pushButton"
+    ],
+    "availableTools": [
+      "undo",
+      "redo"
+    ],
+    "initAttribute": {
+      "textField": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#1460F3",
+        "borderWidth": 2,
+        "fontColor": "#000000",
+        "fontSize": 20,
+        "isBold": false,
+        "isItalic": false,
+        "alignment": "left",
+        "multiline": true,
+        "typeface": "Helvetica"
+      },
+      "checkBox": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#1460F3",
+        "borderWidth": 2,
+        "checkedColor": "#43474D",
+        "isChecked": false,
+        "checkedStyle": "check"
+      },
+      "radioButton": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#1460F3",
+        "borderWidth": 2,
+        "checkedColor": "#43474D",
+        "isChecked": false,
+        "checkedStyle": "circle"
+      },
+      "listBox": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#1460F3",
+        "borderWidth": 2,
+        "fontColor": "#000000",
+        "fontSize": 20,
+        "typeface": "Helvetica",
+        "isBold": false,
+        "isItalic": false
+      },
+      "comboBox": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#1460F3",
+        "borderWidth": 2,
+        "fontColor": "#000000",
+        "fontSize": 20,
+        "typeface": "Helvetica",
+        "isBold": false,
+        "isItalic": false
+      },
+      "pushButton": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#1460F3",
+        "borderWidth": 2,
+        "fontColor": "#000000",
+        "fontSize": 20,
+        "title": "Button",
+        "typeface": "Helvetica",
+        "isBold": false,
+        "isItalic": false
+      },
+      "signaturesFields": {
+        "fillColor": "#DDE9FF",
+        "borderColor": "#000000",
+        "borderWidth": 2
+      }
+    }
+  },
+  "readerViewConfig": {
+    "linkHighlight": true,
+    "formFieldHighlight": true,
+    "displayMode": "singlePage",
+    "continueMode": true,
+    "verticalMode": true,
+    "cropMode": false,
+    "themes": "light",
+    "enableSliderBar": false,
+    "enablePageIndicator": true,
+    "pageSpacing": 10,
+    "margins": [0, 0, 0, 0],
+    "pageScale": 1.0,
+    "pageSameWidth": true,
+    "enableMinScale": true
+  },
+  "global": {
+    "themeMode": "light",
+    "fileSaveExtraFontSubset": false,
+    "watermark": {
+      "types": ["text", "image"],
+      "saveAsNewFile": false,
+      "outsideBackgroundColor": "",
+      "text": "",
+      "image": "",
+      "textSize": 80,
+      "textColor": "#FF000000",
+      "scale": 1.0,
+      "rotation": -45,
+      "opacity": 255,
+      "isFront": false,
+      "isTilePage": false
+    },
+    "thumbnail": {
+      "title": "",
+      "backgroundColor": "",
+      "editMode": false
+    },
+    "bota": {
+      "tabs": []
+    },
+    "signatureType": "manual",
+    "enableExitSaveTips": true,
+    "enableErrorTips": true,
+    "search": {
+      "normalKeyword": {
+        "borderColor": "#00000000",
+        "fillColor": "#77FFFF00"
+      },
+      "focusKeyword": {
+        "borderColor": "#00000000",
+        "fillColor": "#CCFD7338"
+      }
+    },
+    "pageEditor": {
+      "menus": [
+        "insertPage",
+        "replacePage",
+        "extractPage",
+        "copyPage",
+        "rotatePage",
+        "deletePage"
+      ]
+    }
+  },
+  "contextMenuConfig": {
+    "global": {
+      "screenshot": [
+        { "key": "exit" },
+        { "key": "share" }
+      ]
+    },
+    "viewMode": {
+      "textSelect": [
+        { "key": "copy" }
+      ]
+    },
+    "annotationMode": {
+      "textSelect": [
+        { "key": "copy" },
+        { "key": "highlight" },
+        { "key": "underline" },
+        { "key": "strikeout" }
+      ],
+      "longPressContent": [
+        { "key": "note" }
+      ],
+      "markupContent": [
+        { "key": "properties" },
+        { "key": "note" },
+        { "key": "delete" }
+      ]
+    },
+    "contentEditorMode": {
+      "editTextAreaContent": [],
+      "editSelectTextContent": [],
+      "editTextContent": [],
+      "imageAreaContent": [],
+      "imageCropMode": [],
+      "editPathContent": [],
+      "longPressWithEditTextMode": [],
+      "longPressWithEditImageMode": [],
+      "longPressWithAllMode": [],
+      "searchReplace": []
+    },
+    "formMode": {
+      "textField": [
+        { "key": "properties" },
+        { "key": "delete" }
+      ],
+      "checkBox": [
+        { "key": "properties" },
+        { "key": "delete" }
+      ],
+      "radioButton": [
+        { "key": "properties" },
+        { "key": "delete" }
+      ],
+      "listBox": [
+        { "key": "options" },
+        { "key": "properties" },
+        { "key": "delete" }
+      ],
+      "comboBox": [
+        { "key": "options" },
+        { "key": "properties" },
+        { "key": "delete" }
+      ],
+      "signatureField": [
+        { "key": "startToSign" },
+        { "key": "delete" }
+      ],
+      "pushButton": [
+        { "key": "options" },
+        { "key": "properties" },
+        { "key": "delete" }
+      ]
+    }
+  }
+}
+
