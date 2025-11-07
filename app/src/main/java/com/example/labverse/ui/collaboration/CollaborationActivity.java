@@ -35,7 +35,7 @@ public class CollaborationActivity extends AppCompatActivity {
     // Floating Action Button
     private FloatingActionButton fabAdd;
 
-    private ImageView searchIcon;
+    private View searchIcon;
 
     // Data container
     private LinearLayout containerCollections;
@@ -99,10 +99,10 @@ public class CollaborationActivity extends AppCompatActivity {
         tabIndicator = findViewById(R.id.tab_indicator);
 
         // Initialize FAB
-        fabAdd = findViewById(R.id.fab_add);
-        searchIcon = findViewById(R.id.search_icon);
+        fabAdd = findViewById(R.id.fab_main);
+        searchIcon = findViewById(R.id.btn_search);
         containerCollections = findViewById(R.id.container_collections);
-        ImageView avatar = findViewById(R.id.header_profile_avatar);
+        ImageView avatar = findViewById(R.id.avatar);
         if (avatar != null) {
             avatar.setOnClickListener(v -> {
                 Intent intent = new Intent(this, ProfileDashboardActivity.class);
@@ -228,6 +228,8 @@ public class CollaborationActivity extends AppCompatActivity {
 
                         String name = doc.getString("name");
                         String type = doc.getString("type");
+                        String collectionId = doc.getId();
+                        
                         title.setText(name != null ? name : "Untitled");
                         owner.setText(type != null ? type : "");
                         members.setText("Members: —");
@@ -237,8 +239,21 @@ public class CollaborationActivity extends AppCompatActivity {
                         progressBar.setProgress(0);
                         tvProgress.setText("0%");
 
+                        firestore.collection("collections").document(collectionId)
+                                .collection("members").get()
+                                .addOnSuccessListener(membersSnap -> {
+                                    int memberCount = membersSnap.size();
+                                    members.setText("Members: " + memberCount);
+                                });
+
+                        firestore.collection("collections").document(collectionId)
+                                .collection("papers").get()
+                                .addOnSuccessListener(papersSnap -> {
+                                    int paperCount = papersSnap.size();
+                                    papers.setText("Papers: " + paperCount);
+                                });
+
                         // Add click listener to open collection detail
-                        String collectionId = doc.getId();
                         card.setOnClickListener(v -> {
                             Intent intent = new Intent(CollaborationActivity.this, CollectionDetailActivity.class);
                             intent.putExtra("collection_id", collectionId);
