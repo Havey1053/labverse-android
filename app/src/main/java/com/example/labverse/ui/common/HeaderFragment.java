@@ -16,6 +16,8 @@ import androidx.fragment.app.Fragment;
 import com.example.labverse.R;
 import com.example.labverse.ui.profile.ProfileDashboardActivity;
 import com.example.labverse.ui.search.SearchPapersActivity;
+import com.example.labverse.utils.NetworkMonitor;
+import com.example.labverse.utils.NetworkUtils;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -25,6 +27,8 @@ public class HeaderFragment extends Fragment {
     private ImageButton btnSearch;
     private ImageButton btnNotifications;
     private ImageView avatar;
+    private ImageView networkStatus;
+    private NetworkMonitor networkMonitor;
 
     @Nullable
     @Override
@@ -38,12 +42,15 @@ public class HeaderFragment extends Fragment {
         
         initializeViews(view);
         setupClickListeners();
+        setupNetworkMonitoring();
+        checkInitialNetworkStatus();
     }
 
     private void initializeViews(View view) {
         btnSearch = view.findViewById(R.id.btn_search);
         btnNotifications = view.findViewById(R.id.btn_notifications);
         avatar = view.findViewById(R.id.avatar);
+        networkStatus = view.findViewById(R.id.network_status);
     }
 
     private void setupClickListeners() {
@@ -68,6 +75,38 @@ public class HeaderFragment extends Fragment {
                 Intent intent = new Intent(requireContext(), ProfileDashboardActivity.class);
                 startActivity(intent);
             });
+        }
+    }
+
+    private void setupNetworkMonitoring() {
+        networkMonitor = new NetworkMonitor(requireContext(), isConnected -> {
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> updateNetworkStatus(isConnected));
+            }
+        });
+        networkMonitor.register();
+    }
+
+    private void checkInitialNetworkStatus() {
+        boolean isConnected = NetworkUtils.isInternetAvailable(requireContext());
+        updateNetworkStatus(isConnected);
+    }
+
+    private void updateNetworkStatus(boolean isConnected) {
+        if (networkStatus != null) {
+            if (isConnected) {
+                networkStatus.setVisibility(View.GONE);
+            } else {
+                networkStatus.setVisibility(View.VISIBLE);
+            }
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (networkMonitor != null) {
+            networkMonitor.unregister();
         }
     }
 }
