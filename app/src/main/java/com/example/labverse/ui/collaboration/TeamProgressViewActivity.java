@@ -1,13 +1,16 @@
 package com.example.labverse.ui.collaboration;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.labverse.R;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class TeamProgressViewActivity extends AppCompatActivity {
 
     @Override
@@ -20,76 +23,65 @@ public class TeamProgressViewActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-        // Initialize views
-        ImageView searchButton = findViewById(R.id.search_button);
-        ImageView notificationButton = findViewById(R.id.notification_button);
-        ImageView profileButton = findViewById(R.id.profile_button);
+        // Views initialized - header is now handled by HeaderFragment
         TextView myProgressTab = findViewById(R.id.my_progress_tab);
         TextView teamProgressTab = findViewById(R.id.team_progress_tab);
     }
 
     private void setupClickListeners() {
-        // Search button click listener
-        ImageView searchButton = findViewById(R.id.search_button);
-        searchButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Search clicked", Toast.LENGTH_SHORT).show();
-            }
-        });
+        // Header navigation is now handled by HeaderFragment
 
-        // Notification button click listener
-        ImageView notificationButton = findViewById(R.id.notification_button);
-        notificationButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Notifications clicked", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // Profile button click listener
-        ImageView profileButton = findViewById(R.id.profile_button);
-        profileButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Profile clicked", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // My Progress tab click listener
+        // My Progress tab click listener - navigate to ProgressDashboardActivity with My Progress tab
         TextView myProgressTab = findViewById(R.id.my_progress_tab);
-        myProgressTab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Switch to My Progress", Toast.LENGTH_SHORT).show();
-                // TODO: Navigate to My Progress view
-            }
-        });
+        if (myProgressTab != null) {
+            myProgressTab.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(TeamProgressViewActivity.this, ProgressDashboardActivity.class);
+                    intent.putExtra("open_team_progress", false);
+                    startActivity(intent);
+                    overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                    finish();
+                }
+            });
+        }
 
-        // Team Progress tab click listener
+        // Team Progress tab click listener - navigate to ProgressDashboardActivity with Team Progress tab
         TextView teamProgressTab = findViewById(R.id.team_progress_tab);
-        teamProgressTab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Already on Team Progress", Toast.LENGTH_SHORT).show();
-            }
-        });
+        if (teamProgressTab != null) {
+            teamProgressTab.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(TeamProgressViewActivity.this, ProgressDashboardActivity.class);
+                    intent.putExtra("open_team_progress", true);
+                    startActivity(intent);
+                    overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                    finish();
+                }
+            });
+        }
 
         // Send reminders button click listener
-        findViewById(R.id.send_reminders_button).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Send Reminders clicked", Toast.LENGTH_SHORT).show();
-            }
-        });
+        View sendRemindersButton = findViewById(R.id.send_reminders_button);
+        if (sendRemindersButton != null) {
+            sendRemindersButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(TeamProgressViewActivity.this, "Send Reminders clicked", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
 
         // Export button click listener
-        findViewById(R.id.export_button).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TeamProgressViewActivity.this, "Export clicked", Toast.LENGTH_SHORT).show();
-            }
-        });
+        View exportButton = findViewById(R.id.export_button);
+        if (exportButton != null) {
+            exportButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(TeamProgressViewActivity.this, "Export clicked", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
     }
 }
 

@@ -1,71 +1,112 @@
 package com.example.labverse.ui.collaboration;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.Toast;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewpager2.widget.ViewPager2;
 import com.example.labverse.R;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class ProgressDashboardActivity extends AppCompatActivity {
+
+    private ViewPager2 viewPager;
+    private TextView tabMyProgress;
+    private TextView tabTeamProgress;
+    private View tabIndicator;
+    private int selectedTab = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_progress_dashboard);
 
+        // Check if we should open Team Progress tab
+        Intent intent = getIntent();
+        if (intent != null && intent.getBooleanExtra("open_team_progress", false)) {
+            selectedTab = 1;
+        }
+
         initializeViews();
-        setupClickListeners();
+        setupViewPager();
+        setupTabListeners();
     }
 
     private void initializeViews() {
-        // Initialize views
-        ImageView searchButton = findViewById(R.id.search_button);
-        ImageView notificationButton = findViewById(R.id.notification_button);
-        ImageView profileButton = findViewById(R.id.profile_button);
+        viewPager = findViewById(R.id.view_pager);
+        tabMyProgress = findViewById(R.id.tab_my_progress);
+        tabTeamProgress = findViewById(R.id.tab_team_progress);
+        tabIndicator = findViewById(R.id.tab_indicator);
     }
 
-    private void setupClickListeners() {
-        // Search button click listener
-        ImageView searchButton = findViewById(R.id.search_button);
-        searchButton.setOnClickListener(new View.OnClickListener() {
+    private void setupViewPager() {
+        ProgressTabsAdapter adapter = new ProgressTabsAdapter(this);
+        viewPager.setAdapter(adapter);
+        viewPager.setCurrentItem(selectedTab, false);
+
+        // Update tab indicator position
+        viewPager.post(() -> updateTabIndicator(selectedTab));
+
+        // Listen to page changes
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
-            public void onClick(View v) {
-                Toast.makeText(ProgressDashboardActivity.this, "Search clicked", Toast.LENGTH_SHORT).show();
+            public void onPageSelected(int position) {
+                super.onPageSelected(position);
+                selectTab(position);
             }
         });
+    }
 
-        // Notification button click listener
-        ImageView notificationButton = findViewById(R.id.notification_button);
-        notificationButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(ProgressDashboardActivity.this, "Notifications clicked", Toast.LENGTH_SHORT).show();
-            }
+    private void setupTabListeners() {
+        tabMyProgress.setOnClickListener(v -> {
+            viewPager.setCurrentItem(0, true);
+            selectTab(0);
         });
 
-        // Profile button click listener
-        ImageView profileButton = findViewById(R.id.profile_button);
-        profileButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(ProgressDashboardActivity.this, "Profile clicked", Toast.LENGTH_SHORT).show();
-            }
+        tabTeamProgress.setOnClickListener(v -> {
+            viewPager.setCurrentItem(1, true);
+            selectTab(1);
         });
+    }
 
-        // Continue Reading buttons click listeners
-        findViewById(R.id.continue_reading_1).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(ProgressDashboardActivity.this, "Continue Reading: AI in Healthcare", Toast.LENGTH_SHORT).show();
-            }
-        });
+    private void selectTab(int position) {
+        selectedTab = position;
 
-        findViewById(R.id.continue_reading_2).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(ProgressDashboardActivity.this, "Continue Reading: Machine Learning Ethics", Toast.LENGTH_SHORT).show();
-            }
+        // Reset all tabs
+        tabMyProgress.setTextColor(getResources().getColor(R.color.text_secondary));
+        tabMyProgress.setTypeface(null, android.graphics.Typeface.NORMAL);
+        tabTeamProgress.setTextColor(getResources().getColor(R.color.text_secondary));
+        tabTeamProgress.setTypeface(null, android.graphics.Typeface.NORMAL);
+
+        // Set selected tab
+        switch (position) {
+            case 0: // My Progress
+                tabMyProgress.setTextColor(getResources().getColor(R.color.colorPrimary));
+                tabMyProgress.setTypeface(null, android.graphics.Typeface.BOLD);
+                break;
+            case 1: // Team Progress
+                tabTeamProgress.setTextColor(getResources().getColor(R.color.colorPrimary));
+                tabTeamProgress.setTypeface(null, android.graphics.Typeface.BOLD);
+                break;
+        }
+
+        updateTabIndicator(position);
+    }
+
+    private void updateTabIndicator(int position) {
+        tabIndicator.post(() -> {
+            int screenWidth = getResources().getDisplayMetrics().widthPixels;
+            int tabWidth = screenWidth / 2; // Each tab takes 1/2 of the screen width
+            int targetX = position * tabWidth;
+
+            android.widget.LinearLayout.LayoutParams params =
+                (android.widget.LinearLayout.LayoutParams) tabIndicator.getLayoutParams();
+            params.width = tabWidth;
+            params.leftMargin = targetX;
+            tabIndicator.setLayoutParams(params);
         });
     }
 }

@@ -12,53 +12,12 @@
         android:orientation="vertical">
 
         <!-- Header -->
-        <LinearLayout
+        <fragment
+            android:id="@+id/header_fragment"
+            android:name="com.example.labverse.ui.common.HeaderFragment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="24dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="LabVerse"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
-
-            <ImageView
-                android:id="@+id/search_button"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_search"
-                android:contentDescription="Search"
-                app:tint="@color/text_primary"
-                android:layout_marginEnd="16dp" />
-
-            <ImageView
-                android:id="@+id/notification_button"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_notifications"
-                android:contentDescription="Notifications"
-                app:tint="@color/text_primary"
-                android:layout_marginEnd="16dp" />
-
-            <ImageView
-                android:id="@+id/profile_button"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/avatar_placeholder"
-                android:contentDescription="Profile"
-                android:background="@drawable/circle_background" />
-
-        </LinearLayout>
+            android:layout_marginBottom="24dp" />
 
         <!-- Navigation Tabs -->
         <LinearLayout
