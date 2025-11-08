@@ -13,10 +13,12 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Labverse">
+
         <activity
-            android:name=".ui.paper.PaperDetailActivity"
-            android:exported="false"
-            android:label="Paper Details" />
+            android:name=".ui.signup.SignUpActivity"
+            android:exported="true"
+            android:label="@string/title_activity_sign_up"
+            android:parentActivityName=".ui.login.LoginActivity" />
         <activity
             android:name=".ui.login.LoginActivity"
             android:exported="true"
@@ -27,32 +29,32 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.updatepassword.UpdatePasswordActivity"
-            android:exported="false"
-            android:label="@string/update_password" />
-        <activity
             android:name=".MainActivity"
-            android:exported="false">
-        </activity>
-
+            android:exported="false" />
+        <activity
+            android:name=".ui.updatepassword.ForgotPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.updatepassword.UpdatePasswordActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.profile.EditProfileActivity"
             android:exported="false" />
         <activity
             android:name=".ui.collaboration.CollectionDetailActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".ui.collaboration.CollaborationActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".ui.collaboration.CreateCollectionActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".ui.collaboration.StatusOverviewActivity"
             android:exported="false" />
         <activity
             android:name=".ui.collaboration.StatusManagementActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".ui.collaboration.TeamProgressViewActivity"
             android:exported="false" />
@@ -69,11 +71,12 @@
             android:name=".ui.search.FilterActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.paper.ImportPaperActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.paper.PdfViewerActivity"
             android:exported="false"
             android:theme="@style/Theme.Labverse" />
+        <activity
+            android:name=".ui.reading.ReadingListDashboardActivity"
+            android:exported="false" />
     </application>
+
 </manifest>

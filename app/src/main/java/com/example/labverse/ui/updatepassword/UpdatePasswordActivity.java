@@ -30,6 +30,7 @@ public class UpdatePasswordActivity extends AppCompatActivity {
     private TextView textLength;
     private TextView textLettersNumbers;
     private TextView textSpecial;
+    private TextView passwordMismatchError;
 
     @Inject
     FirebaseAuth auth;
@@ -60,6 +61,7 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         textLength = findViewById(R.id.text_length);
         textLettersNumbers = findViewById(R.id.text_letters_numbers);
         textSpecial = findViewById(R.id.text_special);
+        passwordMismatchError = findViewById(R.id.password_mismatch_error);
     }
 
     private void setupClickListeners() {
@@ -79,6 +81,20 @@ public class UpdatePasswordActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable s) {
                 updateValidationUI(s.toString());
+                hidePasswordMismatchError();
+            }
+        });
+
+        confirmPasswordInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                hidePasswordMismatchError();
             }
         });
     }
@@ -136,8 +152,7 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         }
 
         if (!newPassword.equals(confirmPassword)) {
-            confirmPasswordInput.setError("Passwords do not match");
-            confirmPasswordInput.requestFocus();
+            showPasswordMismatchError();
             return;
         }
 
@@ -156,6 +171,14 @@ public class UpdatePasswordActivity extends AppCompatActivity {
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Failed to update password: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
+    }
+
+    private void showPasswordMismatchError() {
+        passwordMismatchError.setVisibility(android.view.View.VISIBLE);
+    }
+
+    private void hidePasswordMismatchError() {
+        passwordMismatchError.setVisibility(android.view.View.GONE);
     }
 }
 

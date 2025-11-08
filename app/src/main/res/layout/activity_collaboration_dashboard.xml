@@ -14,64 +14,7 @@
         android:orientation="vertical">
 
         <!-- Header -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/header_height"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="@dimen/spacing_medium"
-            android:paddingEnd="@dimen/spacing_medium"
-            android:background="@color/white"
-            android:elevation="4dp">
-
-            <!-- App Title -->
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/app_name"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_title"
-                android:textStyle="bold" />
-
-            <!-- Header Icons -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <!-- Search Icon -->
-                <ImageView
-                    android:id="@+id/search_icon"
-                    android:layout_width="@dimen/icon_size_header"
-                    android:layout_height="@dimen/icon_size_header"
-                    android:src="@drawable/ic_search"
-                    android:layout_marginEnd="@dimen/spacing_medium"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="@dimen/spacing_small" />
-
-                <!-- Notifications Icon -->
-                <ImageView
-                    android:layout_width="@dimen/icon_size_header"
-                    android:layout_height="@dimen/icon_size_header"
-                    android:src="@drawable/ic_notifications"
-                    android:layout_marginEnd="@dimen/spacing_medium"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="@dimen/spacing_small" />
-
-                <!-- Profile Avatar -->
-                <ImageView
-                    android:id="@+id/header_profile_avatar"
-                    android:layout_width="@dimen/avatar_size"
-                    android:layout_height="@dimen/avatar_size"
-                    android:src="@drawable/ic_profile"
-                    android:background="@drawable/avatar_placeholder"
-                    android:scaleType="centerCrop" />
-
-            </LinearLayout>
-
-        </LinearLayout>
+        <include layout="@layout/include_header" />
 
         <!-- Navigation Tabs -->
         <LinearLayout
@@ -139,8 +82,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:fillViewport="false"
             android:background="@color/white"
+            android:fillViewport="false"
             android:scrollbars="vertical">
 
             <LinearLayout
@@ -148,33 +91,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingTop="@dimen/spacing_medium"
-                android:paddingBottom="80dp" />
+                android:paddingTop="@dimen/spacing_medium" />
 
         </androidx.core.widget.NestedScrollView>
 
     </LinearLayout>
 
-    <!-- Bottom Navigation - Only FAB -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/bottom_nav_height"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="@color/white"
-        android:elevation="8dp"
-        android:layout_gravity="bottom">
-
-        <!-- Floating Action Button -->
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fab_add"
-            android:layout_width="@dimen/floating_button_size"
-            android:layout_height="@dimen/floating_button_size"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_add"
-            android:backgroundTint="@color/floating_button"
-            app:fabSize="normal" />
-
-    </LinearLayout>
+    <!-- Bottom Navigation -->
+    <include layout="@layout/include_bottom_nav" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
