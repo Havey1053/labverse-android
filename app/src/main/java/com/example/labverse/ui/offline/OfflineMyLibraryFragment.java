@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.labverse.databinding.FragmentOfflineMyLibraryBinding;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class OfflineMyLibraryFragment extends Fragment {
 
@@ -19,6 +20,7 @@ public class OfflineMyLibraryFragment extends Fragment {
     private OfflineDocumentAdapter adapter;
     private OfflineSyncAdapter syncAdapter;
     private OfflineUnavailableAdapter unavailableAdapter;
+    private OfflineViewModel viewModel;
 
     public static OfflineMyLibraryFragment newInstance() {
         return new OfflineMyLibraryFragment();
@@ -35,10 +37,13 @@ public class OfflineMyLibraryFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        OfflineViewModel viewModel = new ViewModelProvider(requireActivity()).get(OfflineViewModel.class);
+        viewModel = new ViewModelProvider(requireActivity()).get(OfflineViewModel.class);
         adapter = new OfflineDocumentAdapter();
         syncAdapter = new OfflineSyncAdapter();
         unavailableAdapter = new OfflineUnavailableAdapter();
+        var currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        assert currentUser != null;
+        viewModel.fetchMyLibraryCollections(currentUser.getUid());
 
         setupRecyclerView();
 

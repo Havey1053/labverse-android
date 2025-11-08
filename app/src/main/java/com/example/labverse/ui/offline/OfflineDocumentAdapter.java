@@ -10,13 +10,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.labverse.R;
 import com.example.labverse.data.model.OfflineDocument;
+import com.example.labverse.domain.entities.CollectionEntity;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class OfflineDocumentAdapter extends RecyclerView.Adapter<OfflineDocumentAdapter.DocumentViewHolder> {
 
-    private final List<OfflineDocument> items = new ArrayList<>();
+    private final List<CollectionEntity> items = new ArrayList<>();
 
     @NonNull
     @Override
@@ -28,7 +30,7 @@ public class OfflineDocumentAdapter extends RecyclerView.Adapter<OfflineDocument
 
     @Override
     public void onBindViewHolder(@NonNull DocumentViewHolder holder, int position) {
-        OfflineDocument document = items.get(position);
+        var document = items.get(position);
         holder.bind(document);
     }
 
@@ -37,7 +39,7 @@ public class OfflineDocumentAdapter extends RecyclerView.Adapter<OfflineDocument
         return items.size();
     }
 
-    public void submitList(List<OfflineDocument> documents) {
+    public void submitList(List<CollectionEntity> documents) {
         items.clear();
         if (documents != null) {
             items.addAll(documents);
@@ -56,9 +58,11 @@ public class OfflineDocumentAdapter extends RecyclerView.Adapter<OfflineDocument
             descriptionView = itemView.findViewById(R.id.item_description);
         }
 
-        void bind(OfflineDocument document) {
-            titleView.setText(document.getTitle());
-            descriptionView.setText(document.getAuthor());
+        void bind(CollectionEntity document) {
+            var currentUser = FirebaseAuth.getInstance().getCurrentUser();
+            assert currentUser != null;
+            titleView.setText(document.getName());
+            descriptionView.setText(currentUser.getDisplayName());
         }
     }
 }
