@@ -14,7 +14,11 @@
         android:orientation="vertical">
 
         <!-- Header -->
-        <include layout="@layout/include_header" />
+        <fragment
+            android:id="@+id/header_fragment"
+            android:name="com.example.labverse.ui.common.HeaderFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
         <!-- Navigation Tabs -->
         <LinearLayout

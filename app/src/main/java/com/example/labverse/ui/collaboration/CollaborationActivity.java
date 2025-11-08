@@ -15,11 +15,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.labverse.R;
 import com.example.labverse.ui.search.SearchPapersActivity;
+import com.example.labverse.utils.NetworkUtils;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.example.labverse.ui.profile.ProfileDashboardActivity;
+import android.widget.Toast;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -74,10 +76,15 @@ public class CollaborationActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Set flag to false after first load completes
-        isFirstLoad = false;
-        // Note: Removed automatic reload on resume to prevent double loading
-        // Collections will reload when user switches tabs or when activity is explicitly refreshed
+        // Reload data when returning from CreateCollectionActivity
+        // Only reload if not the first load (to avoid double loading on initial creation)
+        if (!isFirstLoad) {
+            int currentTab = getCurrentTabPosition();
+            loadCollectionsForTab(currentTab);
+        } else {
+            // Mark first load as complete after onCreate finishes
+            isFirstLoad = false;
+        }
     }
 
     private int getCurrentTabPosition() {
@@ -182,98 +189,139 @@ public class CollaborationActivity extends AppCompatActivity {
             return;
         }
         
+        // Check network connectivity
+        if (!NetworkUtils.isInternetAvailable(this)) {
+            showNetworkError();
+            return;
+        }
+        
         isLoading = true;
         containerCollections.removeAllViews();
 
         // Temporarily use test user ID since login is not implemented yet
         String currentUid = auth.getCurrentUser() != null ? auth.getCurrentUser().getUid() : "test_user_id";
 
-        firestore.collection("collections").get()
-                .addOnSuccessListener(snap -> {
-                    isLoading = false;
-                    // Show message if no collections
-                    if (snap.isEmpty()) {
-                        TextView emptyMsg = new TextView(this);
-                        emptyMsg.setText("No collections found");
-                        emptyMsg.setTextSize(16);
-                        emptyMsg.setPadding(32, 32, 32, 32);
-                        emptyMsg.setGravity(android.view.Gravity.CENTER);
-                        containerCollections.addView(emptyMsg);
-                        return;
-                    }
+        try {
+            firestore.collection("collections").get()
+                    .addOnSuccessListener(snap -> {
+                        isLoading = false;
+                        // Show message if no collections
+                        if (snap.isEmpty()) {
+                            showEmptyMessage("No collections found");
+                            return;
+                        }
 
-                    for (QueryDocumentSnapshot doc : snap) {
-                        String ownerId = doc.getString("ownerId");
+                        for (QueryDocumentSnapshot doc : snap) {
+                            String ownerId = doc.getString("ownerId");
 
-                        // Simple filtering rules by tab
-                        boolean include = true;
-                        if (position == 0) { // My Collection
-                            include = currentUid.equals(ownerId);
-                        } else if (position == 1) { // Shared
-                            include = !currentUid.equals(ownerId);
-                        } else if (position == 2) { // Invited (approx: not owner)
-                            include = !currentUid.equals(ownerId);
+                            // Simple filtering rules by tab
+                            boolean include = true;
+                            if (position == 0) { // My Collection
+                                include = currentUid.equals(ownerId);
+                            } else if (position == 1) { // Shared
+                                include = !currentUid.equals(ownerId);
+                            } else if (position == 2) { // Invited (approx: not owner)
+                                include = !currentUid.equals(ownerId);
+                            }
+
+                            if (!include) continue;
+
+                            View card = getLayoutInflater().inflate(R.layout.item_collaboration_dashboard, containerCollections, false);
+
+                            TextView title = card.findViewById(R.id.tv_project_title);
+                            TextView owner = card.findViewById(R.id.tv_project_owner);
+                            TextView members = card.findViewById(R.id.tv_members);
+                            TextView papers = card.findViewById(R.id.tv_papers);
+                            android.widget.ProgressBar progressBar = card.findViewById(R.id.progress_bar);
+                            TextView tvProgress = card.findViewById(R.id.tv_progress_percentage);
+
+                            String name = doc.getString("name");
+                            String type = doc.getString("type");
+                            String collectionId = doc.getId();
+                            
+                            title.setText(name != null ? name : "Untitled");
+                            owner.setText(type != null ? type : "");
+                            members.setText("Members: —");
+                            papers.setText("Papers: —");
+                            
+                            // Set progress to 0% for new collections
+                            progressBar.setProgress(0);
+                            tvProgress.setText("0%");
+
+                            firestore.collection("collections").document(collectionId)
+                                    .collection("members").get()
+                                    .addOnSuccessListener(membersSnap -> {
+                                        int memberCount = membersSnap.size();
+                                        members.setText("Members: " + memberCount);
+                                    })
+                                    .addOnFailureListener(e -> {
+                                        // Silently handle member count error
+                                    });
+
+                            firestore.collection("collections").document(collectionId)
+                                    .collection("papers").get()
+                                    .addOnSuccessListener(papersSnap -> {
+                                        int paperCount = papersSnap.size();
+                                        papers.setText("Papers: " + paperCount);
+                                    })
+                                    .addOnFailureListener(e -> {
+                                        // Silently handle paper count error
+                                    });
+
+                            // Add click listener to open collection detail
+                            card.setOnClickListener(v -> {
+                                Intent intent = new Intent(CollaborationActivity.this, CollectionDetailActivity.class);
+                                intent.putExtra("collection_id", collectionId);
+                                intent.putExtra("collection_name", name);
+                                intent.putExtra("collection_type", type);
+                                startActivity(intent);
+                            });
+
+                            containerCollections.addView(card);
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        isLoading = false;
+                        showError("Failed to load collections: " + e.getMessage());
+                        android.util.Log.e("CollaborationActivity", "Error loading collections", e);
+                    });
+        } catch (Exception e) {
+            isLoading = false;
+            showError("An error occurred: " + e.getMessage());
+            android.util.Log.e("CollaborationActivity", "Exception loading collections", e);
         }
+    }
 
-                        if (!include) continue;
+    private void showNetworkError() {
+        containerCollections.removeAllViews();
+        TextView errorMsg = new TextView(this);
+        errorMsg.setText("No internet connection. Please check your network and try again.");
+        errorMsg.setTextSize(16);
+        errorMsg.setPadding(32, 64, 32, 64);
+        errorMsg.setGravity(android.view.Gravity.CENTER);
+        errorMsg.setTextColor(getResources().getColor(R.color.semanticError));
+        containerCollections.addView(errorMsg);
+    }
 
-                        View card = getLayoutInflater().inflate(R.layout.item_collaboration_dashboard, containerCollections, false);
+    private void showError(String message) {
+        containerCollections.removeAllViews();
+        TextView errorMsg = new TextView(this);
+        errorMsg.setText(message);
+        errorMsg.setTextSize(16);
+        errorMsg.setPadding(32, 32, 32, 32);
+        errorMsg.setGravity(android.view.Gravity.CENTER);
+        errorMsg.setTextColor(getResources().getColor(R.color.semanticError));
+        containerCollections.addView(errorMsg);
+    }
 
-                        TextView title = card.findViewById(R.id.tv_project_title);
-                        TextView owner = card.findViewById(R.id.tv_project_owner);
-                        TextView members = card.findViewById(R.id.tv_members);
-                        TextView papers = card.findViewById(R.id.tv_papers);
-                        android.widget.ProgressBar progressBar = card.findViewById(R.id.progress_bar);
-                        TextView tvProgress = card.findViewById(R.id.tv_progress_percentage);
-
-                        String name = doc.getString("name");
-                        String type = doc.getString("type");
-                        String collectionId = doc.getId();
-                        
-                        title.setText(name != null ? name : "Untitled");
-                        owner.setText(type != null ? type : "");
-                        members.setText("Members: —");
-                        papers.setText("Papers: —");
-                        
-                        // Set progress to 0% for new collections
-                        progressBar.setProgress(0);
-                        tvProgress.setText("0%");
-
-                        firestore.collection("collections").document(collectionId)
-                                .collection("members").get()
-                                .addOnSuccessListener(membersSnap -> {
-                                    int memberCount = membersSnap.size();
-                                    members.setText("Members: " + memberCount);
-                                });
-
-                        firestore.collection("collections").document(collectionId)
-                                .collection("papers").get()
-                                .addOnSuccessListener(papersSnap -> {
-                                    int paperCount = papersSnap.size();
-                                    papers.setText("Papers: " + paperCount);
-                                });
-
-                        // Add click listener to open collection detail
-                        card.setOnClickListener(v -> {
-                            Intent intent = new Intent(CollaborationActivity.this, CollectionDetailActivity.class);
-                            intent.putExtra("collection_id", collectionId);
-                            intent.putExtra("collection_name", name);
-                            intent.putExtra("collection_type", type);
-                            startActivity(intent);
-                        });
-
-                        containerCollections.addView(card);
-                    }
-                })
-                .addOnFailureListener(e -> {
-                    isLoading = false;
-                    // Handle error
-                    TextView errorMsg = new TextView(this);
-                    errorMsg.setText("Failed to load collections: " + e.getMessage());
-                    errorMsg.setTextSize(16);
-                    errorMsg.setPadding(32, 32, 32, 32);
-                    errorMsg.setGravity(android.view.Gravity.CENTER);
-                    containerCollections.addView(errorMsg);
-                });
+    private void showEmptyMessage(String message) {
+        containerCollections.removeAllViews();
+        TextView emptyMsg = new TextView(this);
+        emptyMsg.setText(message);
+        emptyMsg.setTextSize(16);
+        emptyMsg.setPadding(32, 32, 32, 32);
+        emptyMsg.setGravity(android.view.Gravity.CENTER);
+        emptyMsg.setTextColor(getResources().getColor(R.color.text_secondary));
+        containerCollections.addView(emptyMsg);
     }
 }
