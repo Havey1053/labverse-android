@@ -23,6 +23,7 @@ import com.example.labverse.MainActivity;
 import com.example.labverse.R;
 import com.example.labverse.databinding.ActivityLoginBinding;
 import com.example.labverse.ui.signup.SignUpActivity;
+import com.example.labverse.ui.updatepassword.ForgotPasswordActivity;
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.firebase.auth.AuthCredential;
@@ -89,6 +90,8 @@ public class LoginActivity extends AppCompatActivity {
 
     public void onForgotPasswordClick(View view) {
         Log.d(TAG, "onForgotPasswordClick called");
+        var intent = new Intent(this, ForgotPasswordActivity.class);
+        startActivity(intent);
     }
 
     public void onLoginWithGoogleClick(View view) {

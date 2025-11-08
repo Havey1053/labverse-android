@@ -14,6 +14,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 public class SignUpViewModel extends ViewModel {
@@ -128,12 +129,14 @@ public class SignUpViewModel extends ViewModel {
         user.setInstitution(mInstitution.getValue());
         user.setRole(mSelectedRole.getValue());
 
+        String email = auth.getCurrentUser().getEmail();
+        if (email != null) {
+            user.setEmail(email.trim().toLowerCase(Locale.ROOT));
+        }
+
         db.collection("users")
                 .document(auth.getCurrentUser().getUid())
                 .set(user)
-                .addOnCompleteListener(task -> {
-                    user.setEmail(auth.getCurrentUser().getEmail());
-                    mState.setValue(SignUpViewState.success(user));
-                });
+                .addOnCompleteListener(task -> mState.setValue(SignUpViewState.success(user)));
     }
 }

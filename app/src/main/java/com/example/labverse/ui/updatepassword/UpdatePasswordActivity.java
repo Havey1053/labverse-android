@@ -1,5 +1,7 @@
 package com.example.labverse.ui.updatepassword;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -9,7 +11,9 @@ import com.google.android.material.textfield.TextInputEditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import com.example.labverse.R;
+import com.example.labverse.ui.login.LoginActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -31,6 +35,8 @@ public class UpdatePasswordActivity extends AppCompatActivity {
     private TextView textLettersNumbers;
     private TextView textSpecial;
     private TextView passwordMismatchError;
+    private String targetUserId;
+    private String targetEmail;
 
     @Inject
     FirebaseAuth auth;
@@ -62,6 +68,7 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         textLettersNumbers = findViewById(R.id.text_letters_numbers);
         textSpecial = findViewById(R.id.text_special);
         passwordMismatchError = findViewById(R.id.password_mismatch_error);
+        updateButton.setEnabled(false);
     }
 
     private void setupClickListeners() {
@@ -99,6 +106,47 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         });
     }
 
+    private void resolveTargetUser() {
+        FirebaseUser currentUser = auth.getCurrentUser();
+        if (currentUser != null) {
+            targetUserId = currentUser.getUid();
+            updateButton.setEnabled(true);
+            return;
+        }
+        targetEmail = extractEmailFromIntent();
+        if (targetEmail == null || targetEmail.isEmpty()) {
+            return;
+        }
+        firestore.collection("users")
+                .whereEqualTo("email", targetEmail)
+                .limit(1)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    if (!snapshot.isEmpty()) {
+                        targetUserId = snapshot.getDocuments().get(0).getId();
+                        updateButton.setEnabled(true);
+                    } else {
+                        Toast.makeText(this, getString(R.string.password_update_user_not_found), Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .addOnFailureListener(e -> Toast.makeText(this, getString(R.string.password_update_failure), Toast.LENGTH_SHORT).show());
+    }
+
+    private String extractEmailFromIntent() {
+        String emailExtra = getIntent().getStringExtra("email");
+        if (emailExtra != null && !emailExtra.isEmpty()) {
+            return emailExtra;
+        }
+        Uri data = getIntent().getData();
+        if (data != null) {
+            String emailParam = data.getQueryParameter("email");
+            if (emailParam != null && !emailParam.isEmpty()) {
+                return emailParam;
+            }
+        }
+        return null;
+    }
+
     private void updateValidationUI(String password) {
         boolean isValidLength = password.length() >= 8;
         boolean hasLettersAndNumbers = password.matches(".*[A-Za-z].*") && password.matches(".*[0-9].*");
@@ -112,10 +160,10 @@ public class UpdatePasswordActivity extends AppCompatActivity {
     private void updateCondition(ImageView icon, TextView text, boolean isValid) {
         if (isValid) {
             icon.setImageResource(R.drawable.ic_check);
-            text.setTextColor(getResources().getColor(R.color.semanticSuccess));
+            text.setTextColor(ContextCompat.getColor(this, R.color.semanticSuccess));
         } else {
             icon.setImageResource(R.drawable.ic_cross);
-            text.setTextColor(getResources().getColor(R.color.semanticError));
+            text.setTextColor(ContextCompat.getColor(this, R.color.semanticError));
         }
     }
 
@@ -124,7 +172,7 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         String confirmPassword = confirmPasswordInput.getText().toString().trim();
 
         if (newPassword.isEmpty()) {
-            newPasswordInput.setError("Password is required");
+            newPasswordInput.setError(getString(R.string.password_required));
             newPasswordInput.requestFocus();
             return;
         }
@@ -134,19 +182,19 @@ public class UpdatePasswordActivity extends AppCompatActivity {
         boolean hasSpecial = newPassword.matches(".*[@#$%^&+=!*()_\\-\\[\\]{}|;:',.<>?/~`].*");
 
         if (!hasLength) {
-            newPasswordInput.setError("Password must be 8 characters or more");
+            newPasswordInput.setError(getString(R.string.password_length_error));
             newPasswordInput.requestFocus();
             return;
         }
 
         if (!hasAlphanumeric) {
-            newPasswordInput.setError("Password must contain letters and numbers");
+            newPasswordInput.setError(getString(R.string.password_alphanumeric_error));
             newPasswordInput.requestFocus();
             return;
         }
 
         if (!hasSpecial) {
-            newPasswordInput.setError("Password must have special characters");
+            newPasswordInput.setError(getString(R.string.password_special_error));
             newPasswordInput.requestFocus();
             return;
         }
@@ -156,20 +204,19 @@ public class UpdatePasswordActivity extends AppCompatActivity {
             return;
         }
 
-        FirebaseUser user = auth.getCurrentUser();
-        if (user == null) {
-            Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show();
+        if (targetUserId == null || targetUserId.isEmpty()) {
+            Toast.makeText(this, getString(R.string.password_update_user_not_found), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        firestore.collection("users").document(user.getUid())
+        firestore.collection("users").document(targetUserId)
                 .update("password", newPassword)
                 .addOnSuccessListener(unused -> {
-                    Toast.makeText(this, "Password updated successfully", Toast.LENGTH_SHORT).show();
-                    finish();
+                    Toast.makeText(this, getString(R.string.password_update_success), Toast.LENGTH_SHORT).show();
+                    navigateToLogin();
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Failed to update password: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.password_update_failure), Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -179,6 +226,19 @@ public class UpdatePasswordActivity extends AppCompatActivity {
 
     private void hidePasswordMismatchError() {
         passwordMismatchError.setVisibility(android.view.View.GONE);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        resolveTargetUser();
+    }
+
+    private void navigateToLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
     }
 }
 

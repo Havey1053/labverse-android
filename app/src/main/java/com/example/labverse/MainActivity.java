@@ -3,14 +3,13 @@ package com.example.labverse;
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.example.labverse.ui.collaboration.CollaborationActivity;
 import com.example.labverse.ui.login.LoginActivity;
+import com.example.labverse.ui.offline.OfflineActivity;
+import com.example.labverse.utils.NetworkMonitor;
+import com.example.labverse.utils.NetworkUtils;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -18,23 +17,17 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
+    private NetworkMonitor networkMonitor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        networkMonitor = new NetworkMonitor(this, isConnected -> {
+            runOnUiThread(() -> handleNetworkChange(isConnected));
+        });
 
-
-        Intent intent;
-        if (currentUser != null) {
-            intent = new Intent(this, CollaborationActivity.class);
-        } else {
-            intent = new Intent(this, LoginActivity.class);
-        }
-
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+        networkMonitor.register();
 
 //        EdgeToEdge.enable(this);
 //        setContentView(R.layout.activity_main);
@@ -48,5 +41,26 @@ public class MainActivity extends AppCompatActivity {
 //        startActivity(intent);
     }
 
+    private void handleNetworkChange(boolean isConnected) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        Intent intent;
 
+        if (!isConnected) {
+            intent = new Intent(this, OfflineActivity.class);
+        } else {
+            if (currentUser != null) {
+                intent = new Intent(this, CollaborationActivity.class);
+            } else {
+                intent = new Intent(this, LoginActivity.class);
+            }
+        }
+
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+    }
 }

@@ -35,6 +35,8 @@
     <string name="tap_to_browse">Tap to browse</string>
     <string name="collection">Collection</string>
     <string name="my_library">My Library</string>
+    <string name="collections_tab">Collections</string>
+    <string name="discover_tab">Discover</string>
     <string name="select_collection">Select collection</string>
     <string name="tags_optional">Tags (optional)</string>
     <string name="action_import">Import</string>
@@ -121,6 +123,12 @@
     <string name="reset_password_instruction">Enter your email address and we\'ll send you a link to reset your password.</string>
     <string name="send_reset_link">Send Reset Link</string>
     <string name="remember_password">Remember your password? Log in</string>
+    <string name="forgot_password_email_not_found">No account found with this email.</string>
+    <string name="forgot_password_email_sent">An email have been sent to you. Please check your email to update your password.</string>
+    <string name="forgot_password_email_failed">Unable to send reset email. Please try again.</string>
+    <string name="email_required">Email is required</string>
+    <string name="email_invalid">Enter a valid email address</string>
+    <string name="firebase_dynamic_link_domain">labverse.page.link</string>
 
     <!-- Update Password Strings -->
     <string name="update_password">Update Password</string>
@@ -132,4 +140,20 @@
     <string name="password_condition_length">Password must be 8 characters or more</string>
     <string name="password_condition_letters_numbers">Password must contain letters (A-z) and numbers</string>
     <string name="password_condition_special">Password must have special characters (@, &amp;, !, ...)</string>
+    <string name="password_required">Password is required</string>
+    <string name="password_length_error">Password must be 8 characters or more</string>
+    <string name="password_alphanumeric_error">Password must contain letters and numbers</string>
+    <string name="password_special_error">Password must have special characters</string>
+    <string name="password_mismatch_error">Password is mismatch</string>
+    <string name="password_update_success">Password updated successfully</string>
+    <string name="password_update_failure">Failed to update password</string>
+    <string name="password_update_user_not_found">Account not found for this email</string>
+
+    <!-- Offline Strings -->
+    <string name="available_offline">Available Offline</string>
+    <string name="pending_sync">Pending Sync</string>
+    <string name="unavailable_offline">Unavailable Offline</string>
+    <string name="offline_mode">Offline Mode</string>
+    <string name="download">Download</string>
+    <string name="download_when_online">Download when online</string>
 </resources>
