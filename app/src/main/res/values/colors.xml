@@ -17,6 +17,8 @@
     <color name="grey_4">#BDBDBD</color>
     <color name="grey_5">#E0E0E0</color>
 
+    <color name="semanticWarningAlpha0.1">#FFF9E6</color>
+
     <!-- UI Colors for Collaboration Activity -->
     <color name="primary_blue">#1976D2</color>
     <color name="light_blue">#E3F2FD</color>

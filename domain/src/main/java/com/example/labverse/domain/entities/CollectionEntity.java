@@ -1,5 +1,6 @@
 package com.example.labverse.domain.entities;
 
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -12,6 +13,7 @@ public class CollectionEntity {
     private boolean membersCanAddPapers;
     private boolean membersCanComment;
     private boolean autoAssignNewPapers;
+    private Instant lastSync;
 
     public CollectionEntity() {}
 
@@ -40,6 +42,7 @@ public class CollectionEntity {
         map.put("membersCanAddPapers", membersCanAddPapers);
         map.put("membersCanComment", membersCanComment);
         map.put("autoAssignNewPapers", autoAssignNewPapers);
+        map.put("lastSync", lastSync);
         return map;
     }
 
@@ -59,6 +62,14 @@ public class CollectionEntity {
     public void setMembersCanComment(boolean v) { this.membersCanComment = v; }
     public boolean isAutoAssignNewPapers() { return autoAssignNewPapers; }
     public void setAutoAssignNewPapers(boolean v) { this.autoAssignNewPapers = v; }
+
+    public Instant getLastSync() {
+        return lastSync;
+    }
+
+    public void setLastSync(Instant lastSync) {
+        this.lastSync = lastSync;
+    }
 }
 
 

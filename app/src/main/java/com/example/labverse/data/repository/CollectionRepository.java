@@ -26,11 +26,25 @@ public class CollectionRepository {
         this.firestore = firestore;
     }
 
+    public Task<List<CollectionEntity>> getCollection(String ownerId) {
+        var query = firestore.collection("collections").
+                whereEqualTo("ownerId", ownerId);
+        return query.get().continueWith(task -> {
+            if (!task.isSuccessful()) {
+                throw task.getException();
+            }
+            List<CollectionEntity> collections = new ArrayList<>();
+            for (var doc : task.getResult()) {
+                collections.add(doc.toObject(CollectionEntity.class));
+            }
+            return collections;
+        });
+    }
+
     public Task<DocumentReference> createCollection(@NonNull CollectionEntity entity,
                                                     @NonNull List<CollectionMember> members) {
         CollectionReference collections = firestore.collection("collections");
 
-        // First add the collection document
         return collections.add(entity.toMap())
                 .continueWithTask(task -> {
                     if (!task.isSuccessful()) {
@@ -46,5 +60,3 @@ public class CollectionRepository {
                 });
     }
 }
-
-
