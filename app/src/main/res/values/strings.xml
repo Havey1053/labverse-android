@@ -35,6 +35,8 @@
     <string name="tap_to_browse">Tap to browse</string>
     <string name="collection">Collection</string>
     <string name="my_library">My Library</string>
+    <string name="collections_tab">Collections</string>
+    <string name="discover_tab">Discover</string>
     <string name="select_collection">Select collection</string>
     <string name="tags_optional">Tags (optional)</string>
     <string name="action_import">Import</string>
@@ -132,4 +134,12 @@
     <string name="password_condition_length">Password must be 8 characters or more</string>
     <string name="password_condition_letters_numbers">Password must contain letters (A-z) and numbers</string>
     <string name="password_condition_special">Password must have special characters (@, &amp;, !, ...)</string>
+
+    <!-- Offline Strings -->
+    <string name="available_offline">Available Offline</string>
+    <string name="pending_sync">Pending Sync</string>
+    <string name="unavailable_offline">Unavailable Offline</string>
+    <string name="offline_mode">Offline Mode</string>
+    <string name="download">Download</string>
+    <string name="download_when_online">Download when online</string>
 </resources>

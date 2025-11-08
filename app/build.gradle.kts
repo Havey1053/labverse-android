@@ -40,6 +40,7 @@ android {
 dependencies {
     implementation(project(":application"))
 
+    implementation(libs.fragment)
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
 
