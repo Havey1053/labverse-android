@@ -26,6 +26,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import jakarta.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -272,7 +273,7 @@ public class EditProfileActivity extends AppCompatActivity {
 
         User profile = new User();
         profile.setName(fullName);
-        profile.setEmail(email);
+        profile.setEmail(email.toLowerCase(Locale.ROOT));
         profile.setInstitution(institution);
         profile.setBio(bio);
         profile.setInterests(interests);
@@ -357,4 +358,5 @@ public class EditProfileActivity extends AppCompatActivity {
         return output;
     }
 }
+
 
